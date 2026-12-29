@@ -1,0 +1,9 @@
+metric,mode,pool,axis,src1,dst1,winner1,src2,dst2,winner2
+event_us,graph,v_main_batch,src,packed,packed,batch,perm,packed,main
+event_us,graph,v_main_batch,dst,packed,packed,batch,packed,perm,main
+event_us,graph,v_pr77386_batch,src,packed,packed,batch,perm,packed,pr77386
+event_us,graph,v_pr77386_batch,dst,packed,packed,batch,packed,perm,pr77386
+event_us,graph,v_wide_batch,src,packed,packed,batch,perm,packed,wide
+event_us,graph,v_wide_batch,dst,packed,packed,batch,packed,perm,wide
+event_us,eager,v_pr77386_batch,src,packed,packed,batch,perm,packed,pr77386
+event_us,eager,v_pr77386_batch,dst,packed,packed,batch,packed,perm,pr77386

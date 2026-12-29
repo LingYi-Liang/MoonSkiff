@@ -1,4 +1,4 @@
-"""Rebuild the four studies offline. No installs or GPU use."""
+"""Rebuild all five studies offline. No installs or GPU use."""
 
 import sys
 from pathlib import Path
@@ -11,4 +11,6 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O")
     for check in ("scripts/verify.py", "round2/check.py", "round3/check.py", "round4/check.py"):
         run([sys.executable, "-B", "-X", "utf8", check], cwd=ROOT, check=True)
-    print("All four studies verified.")
+    for flags in ([], ["--control"], ["--repeat"]):
+        run([sys.executable, "-B", "-X", "utf8", "round5/analyze.py", *flags], cwd=ROOT, check=True)
+    print("All five studies verified.")

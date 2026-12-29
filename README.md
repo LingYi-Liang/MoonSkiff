@@ -2,7 +2,15 @@
 
 Reproducible experiments on how KV cache layout, transfer APIs and attention kernels interact across memory tiers.
 
-**Does the KV layout win once both sides batch their copies?** Four reproducible studies on one RTX 5070 Ti. The workload uses a 64 MiB prefix, pinned host memory and grouped-query attention. [最新中文结论](round4/README.md) · [Fixed-layout study](round3/README.md) · [Reproduction](REPRODUCE.md)
+**Can address order change which KV refill is faster?** Five reproducible studies on a single RTX 5070 Ti. [第五轮中文结论](round5/README.md) · [First four studies](#write-evict-reload-attend) · [Reproduction](REPRODUCE.md)
+
+## Same bytes, same hit rate, different address order
+
+Round 5 changes the host row map and the device slot map independently. Every call refills 1,024 rows of 1,152 bytes at a fixed 98.4375% implied hit rate. Across two full grids and a narrower control, no change of just one map produced a clear winner switch between the vLLM main kernel and the proposed load-before-store kernel in [#77386](https://github.com/vllm-project/vllm/pull/77386).
+
+One-sided shuffles did give the main kernel a consistent lead over preplanned batched copies. In the targeted CUDA Graph control, shuffling only destination slots moved batch time from 21.94 to 91.40 µs. Holding the list at 1,024 entries produced 94.16 and 94.05 µs. The packed batch beat main on the event clock in this control, but that lead did not meet the decision rule on the host clock or either full grid. A host-prepared batch cannot be substituted directly for a device-generated plan.
+
+[Source pins and protocol](round5/PROTOCOL.md) · [Primary data](round5/raw/) · [Fixed-count control](round5/control/results/) · [Independent repeat](round5/repeat/results/)
 
 ## Write, evict, reload, attend
 
@@ -27,7 +35,7 @@ With a fixed physical layout and the same copy calls, vary only which producer e
 - **Kernel speedup is a poor proxy for joint latency here.** With CUDA Graphs, FlashInfer delivered a geometric mean 1.262× compute-only speedup over V4-BF (CUDA events, 12 shapes). With H2D included at layer-by-layer release the ratio was 1.007× (synchronized wall time, 96 shapes). Just one of those joint comparisons met the rule.
 - **Changing the number of copy calls can still help.** At a previously observed crossover, a post hoc test kept the two-layer layout and gate fixed. Combining adjacent copies from 64 × 1 MiB to 32 × 2 MiB cut V4 joint latency by 2.97% in Eager and 7.49% in Graph. V0 did not clear the same test. This is a result for one shape.
 
-A clear win requires a pooled slower/faster ratio ≥ 1.03, consistent direction across both processes and at least 10 wins in 12 paired sweeps. Each sweep uses the median of seven measured trials after two warmups. A clear four-way winner must beat each alternative. These are repeatability checks. The grid shares hardware, sessions and page geometries.
+For the fixed-layout study, a clear win requires a pooled slower/faster ratio ≥ 1.03, consistent direction across both processes and at least 10 wins in 12 paired sweeps. Each sweep uses the median of seven measured trials after two warmups. A clear four-way winner must beat each alternative. These are repeatability checks. The grid shares hardware, sessions and page geometries.
 
 ## Inspect or reproduce
 
@@ -35,7 +43,7 @@ A clear win requires a pooled slower/faster ratio ≥ 1.03, consistent direction
 python3 -B -X utf8 verify.py
 ```
 
-Python 3.12 standard library only for offline verification. The raw timings, numerical records, CUDA kernels and analysis code are included. [GPU commands and environment](REPRODUCE.md) · [Export provenance](EXPORT.json)
+Python 3.12 standard library only for offline verification. Round 5 GPU builds use two pinned vLLM source files. [GPU commands and environment](REPRODUCE.md) · [Rounds 1–4 export provenance](EXPORT.json)
 
 | Study | Question | Inputs and results |
 |---|---|---|
@@ -44,9 +52,10 @@ Python 3.12 standard library only for offline verification. The raw timings, num
 | 3 | Which effects survive constant layout, byte count and copy sequence? | [Protocol](round3/PROTOCOL.md) · [Paged FA2](round3/bench.py) · [Gates](round3/results/gates.csv) · [Kernel timings](round3/results/compute.csv) · [Raw](round3/raw/) |
 | 3, controls | How much do the old submission order, packing and request sizes matter? | [Native schedule](round3/BRIDGE.md) · [Equal halves](round3/SPLIT.md) · [Paired contrasts](round3/results/split.csv) · [Selection replay](round3/results/transfer.csv) |
 | 4 | Does the gain survive writer cost and a stronger transfer API? | [CUDA writer](round4/cycle.cu) · [Six paths](round4/challenge/PROTOCOL.md) · [Dynamic replay](round4/dynamic/PROTOCOL.md) · [Results](round4/results/) |
+| 5 | Does compact refill depend on source or destination locality? | [Runner](round5/locality.cu) · [Controls](round5/control/PROTOCOL.md) · [Outcomes](round5/README.md) · [Recompute](round5/analyze.py) |
 
 ## Scope
 
-The workload has eight independent ordered layers, 2,048 prefix tokens per layer, 16 query heads, eight KV heads and head dimension 128. Q counts query rows. All prefix pages participate. Inputs are BF16. Rounds 1–3 exclude packing. Round 4 includes layout formation and eviction, starting from device-resident projections. Graph construction, FlashInfer planning, memory allocation and page selection are outside the timer. Eager includes wrapper overhead. The synthetic inputs contain no external weights or user traces. The desktop GPU was shared and clocks were unlocked.
+Rounds 1–4 use eight ordered layers, 2,048 prefix tokens per layer, 16 query heads, eight KV heads and head dimension 128. Q counts query rows. All prefix pages participate. Inputs are BF16. Rounds 1–3 exclude packing. Round 4 includes layout formation and eviction, starting from device-resident projections. Graph construction, FlashInfer planning, memory allocation and page selection are outside the timer. Round 5 isolates a single sparse decode refill without the attention consumer. The synthetic inputs contain no external weights or user traces. The desktop GPU was shared and clocks were unlocked.
 
 For BF16, an initial 0.002 absolute-only criterion failed on one FlashInfer output at Q=128. The formal runs used the same mixed bound for both BF16 consumers plus relative L2 < 0.005. [Archived errors](round3/results/summary.json) include the original failures. No full-model latency, throughput, cross-hardware speedup or Ascend result has been measured.

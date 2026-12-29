@@ -1,0 +1,26 @@
+device=NVIDIA GeForce RTX 5070 Ti sm=120 driver_api=13050 runtime=13000 free_bytes=15738077184
+seed=901 cumulative_checks=40 records=600
+seed=902 cumulative_checks=80 records=1200
+seed=903 cumulative_checks=120 records=1800
+seed=904 cumulative_checks=160 records=2400
+seed=905 cumulative_checks=200 records=3000
+seed=906 cumulative_checks=240 records=3600
+seed=907 cumulative_checks=280 records=4200
+seed=908 cumulative_checks=320 records=4800
+seed=909 cumulative_checks=360 records=5400
+seed=910 cumulative_checks=400 records=6000
+seed=911 cumulative_checks=440 records=6600
+seed=912 cumulative_checks=480 records=7200
+seed=913 cumulative_checks=520 records=7800
+seed=914 cumulative_checks=560 records=8400
+seed=915 cumulative_checks=600 records=9000
+seed=916 cumulative_checks=640 records=9600
+seed=917 cumulative_checks=680 records=10200
+seed=918 cumulative_checks=720 records=10800
+seed=919 cumulative_checks=760 records=11400
+seed=920 cumulative_checks=800 records=12000
+seed=921 cumulative_checks=840 records=12600
+seed=922 cumulative_checks=880 records=13200
+seed=923 cumulative_checks=920 records=13800
+seed=924 cumulative_checks=960 records=14400
+complete

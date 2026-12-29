@@ -1,0 +1,679 @@
+{
+  "event_us/eager": {
+    "device": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "static": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "upstream": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "pr77386": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_main_batch": {
+      "clear_cells": {
+        "main": 3,
+        "undecided": 1
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "main": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_main_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_pr77386_batch": {
+      "clear_cells": {
+        "batch": 1,
+        "pr77386": 3
+      },
+      "dst": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "pr77386": 3
+      },
+      "src": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      }
+    },
+    "v_pr77386_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_wide_batch": {
+      "clear_cells": {
+        "undecided": 1,
+        "wide": 3
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    }
+  },
+  "event_us/graph": {
+    "device": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "static": {
+      "clear_cells": {
+        "batch": 1,
+        "undecided": 3
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "upstream": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "pr77386": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_main_batch": {
+      "clear_cells": {
+        "batch": 1,
+        "main": 3
+      },
+      "dst": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "main": 3
+      },
+      "src": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      }
+    },
+    "v_main_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_pr77386_batch": {
+      "clear_cells": {
+        "batch": 1,
+        "pr77386": 3
+      },
+      "dst": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "pr77386": 3
+      },
+      "src": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      }
+    },
+    "v_pr77386_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_wide_batch": {
+      "clear_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "dst": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 2,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 1
+      }
+    }
+  },
+  "wall_us/eager": {
+    "device": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "static": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "upstream": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "pr77386": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_main_batch": {
+      "clear_cells": {
+        "main": 3,
+        "undecided": 1
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "main": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_main_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_pr77386_batch": {
+      "clear_cells": {
+        "pr77386": 3,
+        "undecided": 1
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "pr77386": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_pr77386_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_wide_batch": {
+      "clear_cells": {
+        "undecided": 1,
+        "wide": 3
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    }
+  },
+  "wall_us/graph": {
+    "device": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "static": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "upstream": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "pr77386": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_main_batch": {
+      "clear_cells": {
+        "main": 3,
+        "undecided": 1
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "main": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_main_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_pr77386_batch": {
+      "clear_cells": {
+        "pr77386": 3,
+        "undecided": 1
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "pr77386": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_pr77386_wide": {
+      "clear_cells": {
+        "undecided": 4
+      },
+      "dst": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "wide": 4
+      },
+      "src": {
+        "decided_both": 0,
+        "nominal": 0,
+        "pairs": 2,
+        "reversal": 0
+      }
+    },
+    "v_wide_batch": {
+      "clear_cells": {
+        "undecided": 1,
+        "wide": 3
+      },
+      "dst": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      },
+      "nominal_cells": {
+        "batch": 1,
+        "wide": 3
+      },
+      "src": {
+        "decided_both": 1,
+        "nominal": 1,
+        "pairs": 2,
+        "reversal": 0
+      }
+    }
+  }
+}
