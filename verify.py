@@ -27,8 +27,8 @@ if __name__ == "__main__":
             cwd=ROOT,
             check=True,
         )
-    for check in ("ascend/check.py", "ascend/check_trace.py"):
+    for check in ("ascend/check.py", "ascend/check_trace.py", "ascend/consumer/check_record.py"):
         run([sys.executable, "-B", "-X", "utf8", check], cwd=ROOT, check=True)
     for chart in ("scripts/refill_figure.py", "scripts/compare_figure.py"):
         run([sys.executable, "-B", "-X", "utf8", chart, "--check"], cwd=ROOT, check=True)
-    print("Verified seven CUDA studies and two Ascend studies.")
+    print("Verified seven CUDA studies and three Ascend studies.")

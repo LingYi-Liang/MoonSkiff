@@ -20,6 +20,8 @@ On the 910B2, batching cut host copy calls from **256 to 9**. The independent `m
 
 [All six points](ascend/results/batching.csv) · [Paired sweeps](ascend/results/sweeps.csv) · [Ascend C kernel](ascend/attention/native.asc) · [CUDA replay](round4/dynamic/replay.cu) · [Trace analysis](ascend/README.md)
 
+**What if attention gets faster?** In a [separate 910B2 run](ascend/consumer/README.md), staged Cube + Vector cut eight-layer resident GQA from 5.994 to 0.680 ms. With 16 runs per layer and individual copies, full-cycle time fell 10.54%. Batching still had no clear advantage. The chart above retains the original v0.1 control.
+
 ## Check the data locally
 
 From the repository root with Python 3.12, run
@@ -39,6 +41,6 @@ No accelerator, downloads or third-party packages are needed. The verifier check
 | Can the host plan copies cheaply enough? | With [dynamic resolution and index readback](round6/README.md), the device gather won 17 of 18 cases. |
 | Does 99% overlap mean the copy is free? | In a [separate sparse replay](FINDINGS.md#overlap-interference-and-request-mix), 99.3% of follower copy time overlapped attention. Attention took 24% longer. |
 
-**Scope** · Seven CUDA studies and two Ascend studies on synthetic inputs, with one card per system. The comparison measures the effect of a change within each implementation. It cannot isolate chip architecture, rank peak hardware performance or predict model-serving throughput.
+**Scope** · Seven CUDA studies and three Ascend studies on synthetic inputs, with one card per system. The comparison measures the effect of a change within each implementation. It cannot isolate chip architecture, rank peak hardware performance or predict model-serving throughput.
 
 [Study index](FINDINGS.md#inspect-or-reproduce) · [Measurement rules](ascend/README.md#how-to-read-a-win) · [Third-party notices](THIRD_PARTY_NOTICES.md)

@@ -1,0 +1,15 @@
+{
+  "bisheng": "2026-07-30T20:53:21+08:00 clang version 15.0.5 (clang-5c68a1cb1231 flang-5c68a1cb1231)",
+  "build": {
+    "libbase.so": "0222a5df86aa96fb3ad6a64fb56442e7f0dd767ec7b349a047eb98ae8bfe39c2",
+    "libcube.so": "7870fce9be3f46290109644b397bc7f00ef71b3f5ff4e374a17ee3048d182874",
+    "libpair.so": "f81e077a403ea5fddf4f12d2050b14a4383fd4c27134e8eb59b173f3a4c2c395",
+    "study": "7bc242b167b7f4103ca27011706da84ddaa0f1c70b30e49c55ec58f81f0cb117"
+  },
+  "g++": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "inputs": "fc98807545f0965de2676d866918541fb0caadc50df15f6f819b341454483641",
+  "machine": "aarch64",
+  "python": "3.12.16",
+  "soc": "910B2",
+  "toolkit": "cann-9.1.0"
+}

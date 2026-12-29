@@ -20,6 +20,8 @@
 
 [六档结果](ascend/results/batching.csv) · [逐轮数据](ascend/results/sweeps.csv) · [Ascend C 源码](ascend/attention/native.asc) · [CUDA 对照](round4/dynamic/replay.cu) · [昇腾详解](ascend/README.zh-CN.md)
 
+**Attention 快了以后呢？** [另一次 910B2 对照](ascend/consumer/README.zh-CN.md)中，Cube + Vector 把常驻 KV 的八层 GQA 从 5.994 ms 降到 0.680 ms。每层 16 段、固定逐段搬运时，完整周期缩短 10.54%。双向批量仍未稳定胜出。上图保留 v0.1 原始对照。
+
 ## 无卡复核
 
 在仓库根目录用 Python 3.12 执行
@@ -39,6 +41,6 @@ python3 -B -X utf8 verify.py
 | 让 CPU 生成列表划算吗？ | [计入动态索引解析和回传](round6/README.md)后，设备端 Gather 在 18 个工况里稳定赢了 17 个。 |
 | 搬运重叠率 99% 还会拖慢计算吗？ | 在[另一组稀疏回填实验](round7/README.md)中，99.3% 的后续层回填时间与 Attention 重叠，Attention 仍多耗时 24%。 |
 
-**测量范围**　七轮 CUDA 实验和两轮昇腾实验，均为单卡、合成输入。对照反映各自实现内优化前后的差异，不能据此单独归因于芯片架构、推断硬件峰值或整模型吞吐。
+**测量范围**　七轮 CUDA 实验和三轮昇腾实验，均为单卡、合成输入。对照反映各自实现内优化前后的差异，不能据此单独归因于芯片架构、推断硬件峰值或整模型吞吐。
 
 [实验索引](FINDINGS.md#inspect-or-reproduce) · [判胜方法](ascend/README.zh-CN.md) · [第三方声明](THIRD_PARTY_NOTICES.md)

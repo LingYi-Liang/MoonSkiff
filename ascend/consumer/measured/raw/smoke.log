@@ -1,0 +1,17 @@
+soc=Ascend910B2
+v0.1 reference setup follows. v0.2 consumers: single, pair, cube.
+input 216883482842259863 query 14456844803813706350
+AscendC AIV 48 cores; BF16 in; FP32 accumulate and output
+FP64 points=3072 max=4.1752365e-08 relative_l2=1.966548947e-07
+output=9842006199484306840
+PASS permute and missing KV sentinel
+validated single max_abs=2.896229656e-07 rel_l2=2.055918286e-07
+validated pair max_abs=2.896229656e-07 rel_l2=2.055918286e-07
+validated cube max_abs=2.031943066e-06 rel_l2=2.478827207e-06
+done pair s=0 r=16 checked=4
+done single s=0 r=16 checked=8
+done cube s=0 r=16 checked=12
+done single s=0 r=1 checked=16
+done pair s=0 r=1 checked=20
+done cube s=0 r=1 checked=24
+PASS smoke timed=24 checks=24 direct=3

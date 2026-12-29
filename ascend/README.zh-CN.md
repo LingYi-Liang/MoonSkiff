@@ -2,7 +2,7 @@
 
 [English](README.md) · [复现步骤](REPRODUCE.md) · [CUDA 对照](../round4/dynamic/PROTOCOL.md) · [完整比较](results/comparisons.csv)
 
-[v0.2 实验分支](consumer/README.zh-CN.md)保留本轮的搬运条件，更换 Attention 内核。新版真机性能待测，下文均为 v0.1 实测。
+[v0.2 真机复测](consumer/README.zh-CN.md)用三版 Attention 重放同一批映射。常驻 GQA 加速 8.82 倍后，分散回载和连续回载的差距拉大。下文均为 v0.1 实测。
 
 **在这两套实现上，批量搬运的完整周期收益没有从 CUDA 直接迁移到昇腾。** 每层 16 段时，5070 Ti 从 3.324 ms 降至 2.741 ms。910B2 从 12.960 ms 变为 12.950 ms，12 轮配对中各赢 6 轮，没有稳定赢家。
 

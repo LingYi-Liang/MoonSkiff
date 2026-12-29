@@ -1,0 +1,18 @@
+{
+  "attention/a.plan": "e080f75750192ad25abba0ee8a86de7f02baae723df46120b36439f9385505a9",
+  "attention/b.plan": "7adb5716d2b34af8ba5ad4868790c0a7cdb5e8c11c0b6991f6a9e07e05140168",
+  "attention/native.asc": "a719d1ca5443d4edbc4bed589579e5f64e21f0fe1fdc754ce7058048f06e93f1",
+  "attention/raw/reference.csv": "369932f23c9d32a3191803cfde27f6791427f765085efed09ac9426ac9832fd1",
+  "attention/replay.cpp": "138f9219aa358ca84fe2d5eafaf02abf4f6e09c482ef0da37ca148d84134cd04",
+  "consumer/PROTOCOL.md": "20ff4e620527a154cbeb515a5f630d1333cce59d1b74d8b12c76855b934277dd",
+  "consumer/analyze.py": "6791267faf6f20dedffc5318820391ba16e78ad5426b9e41a03764abc97c7b6b",
+  "consumer/cube.asc": "edeb42bbc995f39ed6d27a2c4d51ae2ef107531cbcb79cff51b22e0b0c5bac8e",
+  "consumer/driver.cpp": "08c302bbbb86e6087b167346cd3cb49c36ba4783ae447f3857eb51e5c539e9b4",
+  "consumer/host_check.py": "3d8c4b12e74fc82ee1715725d66308c1076fe5d4c662767aca4a386b11686265",
+  "consumer/on_card.py": "1ef1dab3c2a029a01edf23354b9d8f81713ce20e1b0eb693e0675fce6094c0d8",
+  "consumer/pair.asc": "9e1ea56c6535149757309f1f561ee885c7a2a4476a3656066a32bdb9475381ac",
+  "consumer/profile_trace.py": "004cc332ff2b184c973922c94fb0d59bc85747616efcf5c5875477512b7d4c19",
+  "consumer/shape.h": "308ae80e74f42daffbf01181bf0a0092777b76678a44908fd03eae4bec020982",
+  "consumer/validation.hpp": "c6a01b9a92725195484dc4baa3b1ab6115ff96d9251429b767fa9126835f6873",
+  "consumer/vector_math.h": "2cdfbd38c564759c14385b0b40116543627fe1ed66d50155f6870c16fe5f8f08"
+}

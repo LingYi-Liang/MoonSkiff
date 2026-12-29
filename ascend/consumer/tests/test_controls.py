@@ -11,14 +11,46 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import analyze as stats
+import check_record
 import host_check
 import on_card
 import profile_trace as prof
+import trace_extract
 
 BASE = host_check.BASE
 
 
 class ProtocolTest(unittest.TestCase):
+    def test_recorded_smoke_requires_the_single_engine_suffix(self):
+        # The first on-device attempt passed kernel checks but produced smoke.ref.ref.
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            for src in check_record.RAW.glob("smoke.*"):
+                (out / src.name).write_bytes(src.read_bytes())
+            stats.read_run(out, "smoke", BASE)
+            single = out / "smoke.ref"
+            double = out / "smoke.ref.ref"
+            single.rename(double)
+            with self.assertRaises(FileNotFoundError) as exc:
+                stats.read_run(out, "smoke", BASE)
+            self.assertEqual(Path(exc.exception.filename), single)
+            double.rename(single)
+            stats.read_run(out, "smoke", BASE)
+
+    def test_rounding_is_limited_to_the_descriptive_log_transform(self):
+        expected = [{"paired_ratio_change_pct": 0.1, "wall_us": 2.5, "decision": 0}]
+        got = [{"paired_ratio_change_pct": "0.1000000000000002", "wall_us": "2.5", "decision": "0"}]
+        check_record.same(got, expected, "exact")
+        for field, bad in [
+            ("paired_ratio_change_pct", "0.10000001"),
+            ("paired_ratio_change_pct", "nan"),
+            ("wall_us", "2.5000000000000004"),
+            ("decision", "1"),
+        ]:
+            with self.subTest(field=field, bad=bad), patch.dict(got[0], {field: bad}):
+                with self.assertRaisesRegex(ValueError, field):
+                    check_record.same(got, expected, "altered")
+
     def test_exact_archived_order(self):
         host_check.check_base()
         for tag in ("a", "b"):
@@ -30,7 +62,9 @@ class ProtocolTest(unittest.TestCase):
                 for x in stats.read(BASE / f"raw/{tag}.csv")
             ]
             for name in stats.NAMES:
-                self.assertEqual([(s, r, j, q, a) for s, r, j, _, q, k, a in timed if k == name], old)
+                self.assertEqual(
+                    [(s, r, j, q, a) for s, r, j, _, q, k, a in timed if k == name], old
+                )
             for r in stats.RS:
                 self.assertEqual(len({stats.order(s, r, tag == "b") for s in range(6)}), 6)
             smoke = stats.expected(plan, tag == "b", smoke=True)
@@ -90,7 +124,9 @@ class ProtocolTest(unittest.TestCase):
         self.assertEqual(len(tables["transfers.csv"]), 450)
         self.assertEqual(len(tables["sweeps.csv"]), 216)
         self.assertTrue(all(t["decision"] == 0 for t in tables["consumers.csv"]))
-        self.assertTrue(all(t["outcome"] in ("both_unclear", "same_winner") for t in tables["changes.csv"]))
+        self.assertTrue(
+            all(t["outcome"] in ("both_unclear", "same_winner") for t in tables["changes.csv"])
+        )
         for row in tables["transfers.csv"]:
             if (
                 row["metric"] == "wall_us"
@@ -167,7 +203,8 @@ class EvidenceContractTest(unittest.TestCase):
                     data = (source / "a.log").read_text().split("checked ")[0]
                     label = "smoke" if tag == "smoke" else "full"
                     (folder / (tag + ".log")).write_text(
-                        data + f"PASS {label} timed={len(times)} checks={len(checks)} direct={len(solos)}\n"
+                        data
+                        + f"PASS {label} timed={len(times)} checks={len(checks)} direct={len(solos)}\n"
                     )
                     cases[".accuracy"] = [
                         dict(
@@ -181,7 +218,9 @@ class EvidenceContractTest(unittest.TestCase):
                         for n in stats.NAMES
                     ]
                     cases[".ref"] = reference
-                    cases[".check"] = [dict(by_key[s, r, j, a], consumer=n) for s, r, j, n, a in checks]
+                    cases[".check"] = [
+                        dict(by_key[s, r, j, a], consumer=n) for s, r, j, n, a in checks
+                    ]
                     cases[".csv"] = [
                         dict(old[s, r, j, a], slot=k, consumer_slot=idx, consumer=n)
                         for s, r, j, idx, k, n, a in times
@@ -269,6 +308,24 @@ def make_timeline():
 
 
 class DiagnosticTest(unittest.TestCase):
+    def test_relative_extraction_preserves_the_audited_windows(self):
+        events = make_timeline()
+        for e in events:
+            e["ts"] += 1234567890
+            e["args"]["unused"] = "must not be exported"
+            if e["name"] == "MEMCPY_ASYNC":
+                e["args"].update({"size(B)": 0, "operation": "other"})
+        rows = trace_extract.export(events)
+        self.assertEqual(min(r["start_ns"] for r in rows), 0)
+        self.assertNotIn("must not be exported", json.dumps(rows))
+        self.assertEqual(
+            prof.diagnose(trace_extract.rebuild(rows), [16, 1]), prof.diagnose(events, [16, 1])
+        )
+        first = next(r for r in rows if r["op"] == "MEMCPY_ASYNC")
+        with patch.dict(first, {"reported_direction": "unrecognized"}):
+            with self.assertRaisesRegex(ValueError, "direction"):
+                trace_extract.rebuild(rows)
+
     def test_timeline_and_faults(self):
         data = make_timeline()
         cycles, layers = prof.diagnose(data, [16, 1])

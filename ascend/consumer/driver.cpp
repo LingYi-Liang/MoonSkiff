@@ -148,7 +148,7 @@ class Study {
         ++verified;
     }
 public:
-    explicit Study(const string& tag):e(tag+".ref") {
+    explicit Study(const string& tag):e(tag) {  // Engine appends ".ref" to the prefix.
         for(auto* f:{&raw,&compute,&checks,&accuracy}) {
             f->exceptions(ios::badbit|ios::failbit);
             *f<<fixed<<setprecision(3);
