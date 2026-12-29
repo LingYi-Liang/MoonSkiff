@@ -1,0 +1,14 @@
+{
+  "main": {
+    "commit": "4a2c723e0c5d83b5d08f5632f4e572add4d4c86a",
+    "file": "csrc/hisparse_kernels.cu",
+    "blob": "69494c043fd6d5d7fe146403a30a393ea1193ed2",
+    "include_sha256": "14ee4f8cefaa2d3cac8bb249790e8cb3f2c763af484fcef2520b7d85a41ae5c2"
+  },
+  "pr": {
+    "commit": "d5e599e64ac36cdee9b632263c2d637f12ce950d",
+    "file": "csrc/hisparse_kernels.cu",
+    "blob": "cb479f3d87ee2d02e31611f350956c0ae79c80ce",
+    "include_sha256": "2074ddb3be8d3414e414a5f1485ea46011325b4c85e7fdddaaffb07300fd5d5f"
+  }
+}
