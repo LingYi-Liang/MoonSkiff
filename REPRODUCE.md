@@ -10,6 +10,28 @@ python3 -B -X utf8 verify.py
 
 The verifier checks raw-file digests, trial coverage, geometry, archived validation records and derived tables. It cannot revalidate GPU outputs without rerunning the benchmarks. Round 1's HTML is reconstructed. The existing static PNGs are checked by digest. No clocks are locked.
 
+### Rebuild the README figures
+
+The [figure generator](scripts/refill_figure.py) uses the packed, 32-miss attention window in [trace T](round7/results/timeline.csv). It reads median kernel durations and overlap fractions from the table. Trace U is an independent repeat. Both traces are reconstructed from CUPTI intervals during verification. The chart compares the main per-layer gather with a leader-only control and a 16-block bundle. Bundling and block count change together in this comparison.
+
+```sh
+python3 -B scripts/refill_figure.py --check
+```
+
+Omit `--check` to regenerate the English and Chinese SVGs for wide and narrow screens.
+
+### Maintain the archive
+
+[CPU-only CI](.github/workflows/verify.yml) checks that every tracked file except `SHA256SUMS` appears in the manifest, runs the verifier and checks for changes to tracked content. It does not build CUDA code or fetch vLLM sources. The maintainer command below uses Git to enumerate files and reads their bytes from the working tree. Stage intentional changes, including any new paths, before running it.
+
+```bash
+python3 -B -X utf8 scripts/manifest.py --write
+git diff -- SHA256SUMS
+python3 -B -X utf8 verify.py
+```
+
+Review each changed digest before staging the manifest. Preserve the original runs and use a new output directory for new measurements.
+
 ## Fixed layout (Round 3)
 
 The measured configuration was an RTX 5070 Ti, Windows host with WSL2, driver 621.01, NVCC 13.0.88 targeting sm_120, Python 3.12.3, PyTorch 2.14.0+cu130, NumPy 2.3.5 and FlashInfer 0.7.2. Use an existing compatible environment with a C++17 compiler, ninja, the CUDA toolkit and FlashInfer FA2 support. JIT preparation is outside timed intervals. The scripts do not install dependencies. GPU 0 must be available, with working `nvidia-smi` telemetry and permission for pinned host allocations. Use a fresh relative output directory on each rerun. This is a fixed-seed numerical regression test. A different toolchain can change FP32 fingerprints. Report the discrepancy before comparing latency.

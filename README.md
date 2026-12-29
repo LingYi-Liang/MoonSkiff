@@ -1,79 +1,53 @@
 # MoonSkiff · 月舟
 
-Reproducible experiments on how KV cache layout, transfer APIs and attention kernels interact across memory tiers.
+[简体中文](README.zh-CN.md) · [Studies](FINDINGS.md) · [Reproduce](REPRODUCE.md) · [Apache 2.0](LICENSE)
 
-**Does the faster KV refill still win when it competes with attention and GEMM?** Seven reproducible studies on one RTX 5070 Ti. [第七轮中文结论](round7/README.md) · [Dynamic plans](round6/README.md) · [Reproduction](REPRODUCE.md)
+**What does KV cache refill cost when it overlaps attention?** MoonSkiff is a CUDA benchmark that replays host-to-GPU transfers alongside attention and GEMM. It times both streams to completion and traces the kernels in separate runs.
 
-## A faster copy can slow the computation it overlaps
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/refill-en-compact.svg">
+  <img src="docs/refill-en-wide.svg" alt="RTX 5070 Ti, CUPTI trace T. Attention took 137.9 µs with no follower copies, 171.2 µs with per-layer copies at 99.3% overlap, and 139.0 µs with bundled copies at 99.8% overlap.">
+</picture>
 
-Round 7 keeps the miss plan on the GPU. One leader and three follower layers share the indices. The consumer runs indexed BF16 attention and cuBLAS projection with explicit per-layer dependencies. We time the joined work and independently trace GPU kernel intervals.
+The first layer ran attention while the next three refilled their caches. With one copy kernel per layer, **99.3% of active copy time** coincided with attention. Attention itself took **24% longer** than it did without those copies. A second trace measured 138.1 → 171.6 µs at 99.2% overlap.
 
-With 32 misses per request and shuffled source rows, a held-out comparison found a real pairwise reversal. Bundling the three followers won 22 of 24 seeds without background compute. With GEMM, the tiled strategy won 23 of 24. Across all seven strategies, no cell showed a clear overall winner changing from idle to loaded under the predeclared rule. The primary second process saw a substantial change in desktop load, so the primary, repetition and holdout are reported separately. This is a controlled four-layer replay, not model serving.
+[Trace data](round7/results/timeline.csv) · [Interval calculation](round7/timeline.py) · [CUDA kernels](round7/refill.cuh) · [Measurement protocol](round7/PROTOCOL.md)
 
-[Measurement protocol](round7/PROTOCOL.md) · [Holdout](round7/holdout/results/check.csv) · [CUPTI analysis](round7/results/timeline.csv) · [Upstream assessment](round7/UPSTREAM.md)
+## Same bytes, different payoff
 
-## From logical Top-K to ready KV
+In a separate test, we timed a **four-layer replay** including attention and projection. Each layer refilled 2,048 rows (2.25 MiB) across 32 requests. We varied how those misses were distributed and compared one 64-block launch per follower with a single 16-block launch for all three followers.
 
-Round 6 replays 32 stateful steps through the vLLM CUDA residency resolver. For a 1.125 MiB refill at 98.4375% hot hits, a device gather beat even the faster of two CPU-planned batches in 17 of 18 conditions under the paired decision rule. One was inconclusive. The packed CUDA Graph case took 65.12 µs on main, 107.49 µs with bounded index readback and 161.55 µs with full readback. All three measure synchronized step wall time.
+| Requests × misses | Baseline | Bundled | Paired savings |
+| --- | ---: | ---: | ---: |
+| 32 × 64 | 869.9 µs | 807.1 µs | **7.1–7.2%** |
+| 16 × 128 and 16 × 0 | 822.8 µs | 808.7 µs | 1.6–1.8% |
+| Same requests, reordered | 820.8 µs | 807.2 µs | 1.5–1.7% |
 
-On a one-sided shuffle, the median CPU time building the bounded batch list stayed near 2 µs. Time inside the CUDA batch API rose from 9.84 to 233–234 µs. A separate chain test removed the host wait at each step boundary. The host alternatives still did not win. This is synthetic single-layer decode, without the model or attention kernel.
+**The baseline moved most.** The bundled kernel stayed near 808 µs per step. Its advantage over the [pinned vLLM gather](round7/raw/pins.json) cleared the decision threshold only for uniform misses. Reducing the grid from 64 to 16 blocks without bundling already saved 5.3–5.4% there.
 
-[Protocol](round6/PROTOCOL.md) · [Step timings](round6/results/timing.csv) · [Host phases](round6/results/stages.csv) · [Chained replay](round6/chain/results/timing.csv)
+Each time is the median across 48 seeds. Each seed uses the middle of three runs, timed over 12 steps and reported per step. Savings are paired by seed. The range spans two 24-seed batches, each requiring ≥5% median savings and ≥21 wins. Only the last two rows isolate request order.
 
-## Same bytes, same hit rate, different address order
+[Raw samples](round7/skew/raw/) · [Timings](round7/skew/results/timing.csv) · [Paired comparisons](round7/skew/results/pairs.csv) · [Request construction](round7/skew/PROTOCOL.md)
 
-Round 5 changes the host row map and the device slot map independently. Every call refills 1,024 rows of 1,152 bytes at a fixed 98.4375% implied hit rate. Across two full grids and a narrower control, no change of just one map produced a clear winner switch between the vLLM main kernel and the proposed load-before-store kernel in [#77386](https://github.com/vllm-project/vllm/pull/77386).
+## Rebuild the evidence without a GPU
 
-One-sided shuffles did give the main kernel a consistent lead over preplanned batched copies. In the targeted CUDA Graph control, shuffling only destination slots moved batch time from 21.94 to 91.40 µs. Holding the list at 1,024 entries produced 94.16 and 94.05 µs. The packed batch beat main on the event clock in this control, but that lead did not meet the decision rule on the host clock or either full grid. A host-prepared batch cannot be substituted directly for a device-generated plan.
-
-[Source pins and protocol](round5/PROTOCOL.md) · [Primary data](round5/raw/) · [Fixed-count control](round5/control/results/) · [Independent repeat](round5/repeat/results/)
-
-## Write, evict, reload, attend
-
-With 16 disjoint host runs per layer, interleaving pairs of layers when writing the cache reduced full cycle latency by 9.69% in Eager and 7.26% in Graph with the custom V4 consumer. That experiment issued one CUDA copy per run. At the original 8-run focus point, neither reduction cleared the decision rule.
-
-We challenged the high-fragmentation result with new page orders, FlashInfer FA2, and CUDA 13 batched copies. At 16 runs, **retaining layer-major storage and just batching the copies saved 16.70–19.21%** across the two consumers and two execution modes. With both layouts using batches, the paired layout had zero clear wins across 16 combinations. The study does not establish equivalence between layouts.
-
-In a separate V4 Eager test with changing addresses, building the actual copy list on the clock, batching both directions reduced full-cycle latency from **3.324 ms to 2.741 ms** at 16 runs. At 1 and 2 runs the evidence was inconclusive. The page assignment itself was supplied. These are synthetic prefix operations on one device. No model-level speedup is claimed.
-
-[Lifecycle protocol](round4/PROTOCOL.md) · [Batch comparison](round4/challenge/results/comparisons.csv) · [Changing addresses](round4/dynamic/results/comparisons.csv)
-
-## What changed when we controlled the layout?
-
-With a fixed physical layout and the same copy calls, vary only which producer event an attention layer waits for. Compare release every 1, 2, 4 or 8 layers over two execution modes, eight fragmentation levels and twelve query counts. Each of the following comparisons covers 192 settings.
-
-| Consumer change | Nominal best gate changed | Both winners met the stability rule |
-|---|---:|---:|
-| Custom V0 → V4, FP32 output | 24 | 0 |
-| Custom V4-BF → FlashInfer FA2, BF16 output | 24 | 0 |
-
-- **Starting early matters.** Layer-by-layer release beat waiting for all eight layers in 763 of 768 two-way comparisons. None of the delayed options reliably beat layer-by-layer release. The four-way test returned a clear winner in 172 settings, all layer-by-layer. The other settings were inconclusive.
-- **Kernel speedup is a poor proxy for joint latency here.** With CUDA Graphs, FlashInfer delivered a geometric mean 1.262× compute-only speedup over V4-BF (CUDA events, 12 shapes). With H2D included at layer-by-layer release the ratio was 1.007× (synchronized wall time, 96 shapes). Just one of those joint comparisons met the rule.
-- **Changing the number of copy calls can still help.** At a previously observed crossover, a post hoc test kept the two-layer layout and gate fixed. Combining adjacent copies from 64 × 1 MiB to 32 × 2 MiB cut V4 joint latency by 2.97% in Eager and 7.49% in Graph. V0 did not clear the same test. This is a result for one shape.
-
-For the fixed-layout study, a clear win requires a pooled slower/faster ratio ≥ 1.03, consistent direction across both processes and at least 10 wins in 12 paired sweeps. Each sweep uses the median of seven measured trials after two warmups. A clear four-way winner must beat each alternative. These are repeatability checks. The grid shares hardware, sessions and page geometries.
-
-## Inspect or reproduce
+From the repository root with Python 3.12, run
 
 ```sh
 python3 -B -X utf8 verify.py
 ```
 
-Python 3.12 standard library only for offline verification. GPU builds for rounds 5–7 use pinned vLLM sources. [GPU commands and environment](REPRODUCE.md) · [Rounds 1–4 export provenance](EXPORT.json)
+The verifier checks file hashes, recomputes the tables for all seven studies and rebuilds the charts from recorded data. It uses the standard library, with no downloads. [Rerunning device kernels](REPRODUCE.md) is a separate step.
 
-| Study | Question | Inputs and results |
-|---|---|---|
-| 1 | How do prepacking and readiness together affect performance? | [Protocol](protocol/ROUND1.md) · [Summary](SUMMARY.md) · [中文](ROUND1.zh-CN.md) · [Raw](runs/) |
-| 2 | Does improving the CUDA consumer change the preferred packing? | [Five kernels](round2/README.md) · [Protocol](round2/PROTOCOL.md) · [Results](round2/results/) |
-| 3 | Which effects survive constant layout, byte count and copy sequence? | [Protocol](round3/PROTOCOL.md) · [Paged FA2](round3/bench.py) · [Gates](round3/results/gates.csv) · [Kernel timings](round3/results/compute.csv) · [Raw](round3/raw/) |
-| 3, controls | How much do the old submission order, packing and request sizes matter? | [Native schedule](round3/BRIDGE.md) · [Equal halves](round3/SPLIT.md) · [Paired contrasts](round3/results/split.csv) · [Selection replay](round3/results/transfer.csv) |
-| 4 | Does the gain survive writer cost and a stronger transfer API? | [CUDA writer](round4/cycle.cu) · [Six paths](round4/challenge/PROTOCOL.md) · [Dynamic replay](round4/dynamic/PROTOCOL.md) · [Results](round4/results/) |
-| 5 | Does compact refill depend on source or destination locality? | [Runner](round5/locality.cu) · [Controls](round5/control/PROTOCOL.md) · [Outcomes](round5/README.md) · [Recompute](round5/analyze.py) |
-| 6 | Does the static result survive resolution, readback and dynamic submission? | [Runner](round6/dynamic.cu) · [Findings](round6/README.md) · [Controls](round6/chain/PROTOCOL.md) · [Reproduction](round6/REPRODUCE.md) |
-| 7 | Which refill strategy wins with concurrent compute? | [Runner](round7/overlap.cu) · [Attention and GEMM](round7/compute.cuh) · [Miss rates](round7/density/PROTOCOL.md) · [Request order](round7/skew/PROTOCOL.md) · [Findings](round7/README.md) |
+## Which comparison do you need?
 
-## Scope
+| Engineering question | Reproducible control |
+| --- | --- |
+| Should I change the KV layout? | [Rounds 1–2](FINDINGS.md#inspect-or-reproduce) vary packing and the GQA kernel. [Round 3](round3/PROTOCOL.md) fixes physical layout and changes only when attention can start. |
+| Can batching replace a layout change? | [Round 4](round4/challenge/PROTOCOL.md) counts writing, eviction, reload and attention with two consumers, including FlashInfer FA2. |
+| Can the CPU prepare the copies cheaply enough? | Compare a [prebuilt list](round5/PROTOCOL.md) with [dynamic resolution, readback and submission](round6/PROTOCOL.md). The device gather won 17 of 18 dynamic cases. |
+| Should the runtime switch strategies under load? | [Round 7](round7/holdout/PROTOCOL.md) confirmed a reversal between two methods with GEMM. No stable change of the overall winner among seven methods was established. |
 
-Rounds 1–4 use eight ordered layers, 2,048 prefix tokens per layer, 16 query heads, eight KV heads and head dimension 128. Q counts query rows. All prefix pages participate. Inputs are BF16. Rounds 1–3 exclude packing. Round 4 includes layout formation and eviction, starting from device-resident projections. Graph construction, FlashInfer planning, memory allocation and page selection are outside the timer. Round 5 isolates a single sparse decode refill without the attention consumer. The synthetic inputs contain no external weights or user traces. The desktop GPU was shared and clocks were unlocked.
+**Scope** · One RTX 5070 Ti, synthetic requests, unlocked clocks. These are controlled replays with CUDA kernels. No full-model serving latency, throughput, Ascend results or cross-device speedups have been measured.
 
-For BF16, an initial 0.002 absolute-only criterion failed on one FlashInfer output at Q=128. The formal runs used the same mixed bound for both BF16 consumers plus relative L2 < 0.005. [Archived errors](round3/results/summary.json) include the original failures. No full-model latency, throughput, cross-hardware speedup or Ascend result has been measured.
+[v0.1 research preview](FINDINGS.md) · [Reproduction and environment](REPRODUCE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

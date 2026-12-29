@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="596" viewBox="0 0 660 596" role="img" aria-labelledby="title desc">
+<title id="title">99.3% overlap. Attention took 24% longer.</title>
+<desc id="desc">Leader only 137.9 µs · Per layer · 64 blocks 171.2 µs · Bundled · 16 blocks 139.0 µs</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2="0.45">
+    <stop stop-color="#0a1b2d"/><stop offset="1" stop-color="#10314a"/>
+  </linearGradient>
+</defs>
+<rect width="660" height="596" rx="22" fill="url(#sky)"/>
+<g font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<g transform="translate(486 24)">
+  <path fill="#ffd580" d="M74 3a39 39 0 1 0 36 51A35 35 0 0 1 74 3Z"/>
+  <path fill="#9af0dc" d="M43 75 79 33Q71 56 76 75Z"/>
+  <path fill="#effff9" d="M82 26Q105 44 113 75L82 72Z"/>
+  <path fill="#60ddc4" d="M30 79Q77 84 130 77L114 88H50Z"/>
+  <path fill="none" stroke="#72dcd5" stroke-linecap="round" stroke-width="2"
+    d="M4 92H53M59 92H94M106 92H145M33 98H84M97 98H119M65 104H102"/>
+  <path fill="#f8e6bb" d="m119 8 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+  <circle cx="20" cy="38" r="2" fill="#b3ddf7"/>
+  <circle cx="101" cy="4" r="1.7" fill="#b3ddf7"/>
+</g>
+<text x="32" y="44" fill="#59dec6" font-size="21" font-weight="700" text-anchor="start">RTX 5070 Ti   ·   CUPTI   /   T</text>
+<text x="32" y="103" fill="#ffca75" font-size="44" font-weight="700" text-anchor="start">99.3% overlap.</text>
+<text x="32" y="160" fill="#f4f9fd" font-size="39" font-weight="700" text-anchor="start">Attention took 24% longer.</text>
+<path d="M32 191L628 191" stroke="#2b4459" stroke-width="1.5"/>
+<text x="32" y="234" fill="#b8cedd" font-size="23" font-weight="400" text-anchor="start">Attention time (µs)</text>
+<text x="628" y="234" fill="#b8cedd" font-size="23" font-weight="400" text-anchor="end">Refill overlap</text>
+<text x="32" y="287" fill="#f4f9fd" font-size="28" font-weight="500" text-anchor="start">Leader only</text>
+<text x="628" y="287" fill="#b8cedd" font-size="28" font-weight="700" text-anchor="end">—</text>
+<rect x="32" y="313" width="440" height="19" rx="5" fill="#2b4459"/>
+<rect x="32" y="313" width="337.2" height="19" rx="5" fill="#94b9e2"/>
+<text x="625" y="331" fill="#f4f9fd" font-size="28" font-weight="700" text-anchor="end">137.9 µs</text>
+<text x="32" y="392" fill="#f4f9fd" font-size="28" font-weight="500" text-anchor="start">Per layer · 64 blocks</text>
+<text x="628" y="392" fill="#ffca75" font-size="28" font-weight="700" text-anchor="end">99.3%</text>
+<rect x="32" y="418" width="440" height="19" rx="5" fill="#2b4459"/>
+<rect x="32" y="418" width="418.44" height="19" rx="5" fill="#ffca75"/>
+<text x="625" y="436" fill="#f4f9fd" font-size="28" font-weight="700" text-anchor="end">171.2 µs</text>
+<text x="32" y="497" fill="#f4f9fd" font-size="28" font-weight="500" text-anchor="start">Bundled · 16 blocks</text>
+<text x="628" y="497" fill="#59dec6" font-size="28" font-weight="700" text-anchor="end">99.8%</text>
+<rect x="32" y="523" width="440" height="19" rx="5" fill="#2b4459"/>
+<rect x="32" y="523" width="339.9" height="19" rx="5" fill="#59dec6"/>
+<text x="625" y="541" fill="#f4f9fd" font-size="28" font-weight="700" text-anchor="end">139.0 µs</text>
+</g>
+</svg>

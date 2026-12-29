@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
+    if not (ROOT / "SHA256SUMS").is_file():
+        raise FileNotFoundError("Missing archive manifest SHA256SUMS")
     for check in ("scripts/verify.py", "round2/check.py", "round3/check.py", "round4/check.py"):
         run([sys.executable, "-B", "-X", "utf8", check], cwd=ROOT, check=True)
     for flags in ([], ["--control"], ["--repeat"]):
@@ -25,4 +27,9 @@ if __name__ == "__main__":
             cwd=ROOT,
             check=True,
         )
+    run(
+        [sys.executable, "-B", "-X", "utf8", "scripts/refill_figure.py", "--check"],
+        cwd=ROOT,
+        check=True,
+    )
     print("All seven studies verified.")
