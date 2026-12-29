@@ -1,0 +1,30 @@
+gpu=NVIDIA GeForce RTX 5070 Ti CUDA=13050 runtime=13000 SMs=70 free_bytes=15738077184
+hash_size=8193 smem=75300
+cuBLAS=130101 M=32 K=2048 N=8192
+linked_step_comparisons=224
+negative_stale_words=294907
+seed=4101 trajectories=268
+seed=4102 trajectories=536
+seed=4103 trajectories=804
+seed=4104 trajectories=1072
+seed=4105 trajectories=1340
+seed=4106 trajectories=1608
+seed=4107 trajectories=1876
+seed=4108 trajectories=2144
+seed=4109 trajectories=2412
+seed=4110 trajectories=2680
+seed=4111 trajectories=2948
+seed=4112 trajectories=3216
+seed=4113 trajectories=3484
+seed=4114 trajectories=3752
+seed=4115 trajectories=4020
+seed=4116 trajectories=4288
+seed=4117 trajectories=4556
+seed=4118 trajectories=4824
+seed=4119 trajectories=5092
+seed=4120 trajectories=5360
+seed=4121 trajectories=5628
+seed=4122 trajectories=5896
+seed=4123 trajectories=6164
+seed=4124 trajectories=6432
+complete
