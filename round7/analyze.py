@@ -66,7 +66,7 @@ def variants():
         yield w, "main", "alone"
 
 
-def load(raw, groups):
+def load(raw, groups, misses=32):
     inputs(raw)
     data = defaultdict(dict)
     axes, outputs, cells = {}, {}, {}
@@ -78,7 +78,7 @@ def load(raw, groups):
         require(log.endswith("complete\n") and "ERROR" not in log, label)
         require("linked_step_comparisons=224" in log, label)
         nbad = int(log.split("negative_stale_words=")[1].split()[0])
-        require(0 < nbad <= 294912, "negative control")
+        require(0 < nbad <= 32 * misses * 288, "negative control")
         for j, i in enumerate(group, 1):
             require(f"seed={i} trajectories={268 * j}\n" in log, i)
         numeric = list(read(root / "numeric.csv"))
@@ -148,8 +148,8 @@ def compare(x, y, groups):
     return result
 
 
-def analyze(raw, out, groups):
-    data, checks = load(raw, groups)
+def analyze(raw, out, groups, misses=32):
+    data, checks = load(raw, groups, misses)
     out.mkdir(exist_ok=True, parents=True)
     pairs, latencies, order, rank, flips = [], [], [], [], []
     winners = {}
@@ -233,16 +233,22 @@ def analyze(raw, out, groups):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--raw", type=Path)
-    p.add_argument("--repeat", action="store_true")
+    variants_group = p.add_mutually_exclusive_group()
+    variants_group.add_argument("--repeat", action="store_true")
+    variants_group.add_argument("--misses", type=int, choices=[8, 16, 64])
     p.add_argument("--out", type=Path)
     args = p.parse_args()
     root, groups = (ROOT / "repeat", REPEAT) if args.repeat else (ROOT, GROUPS)
+    if args.misses:
+        first = 6101 + (8, 16, 64).index(args.misses) * 1000
+        groups = {"E": range(first, first + 24), "F": range(first + 300, first + 324)}
+        root = ROOT / "density" / f"m{args.misses}"
     raw = args.raw or root / "raw"
     if args.out:
-        print(analyze(raw, args.out, groups))
+        print(analyze(raw, args.out, groups, args.misses or 32))
     else:
         with TemporaryDirectory() as td:
-            analyze(raw, Path(td), groups)
+            analyze(raw, Path(td), groups, args.misses or 32)
             for f in Path(td).iterdir():
                 require(f.read_bytes() == (root / "results" / f.name).read_bytes(), f.name)
         print(
