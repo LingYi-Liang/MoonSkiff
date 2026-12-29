@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Seven studies · CPU only
+    name: CUDA and Ascend · CPU only
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -31,5 +31,7 @@ jobs:
         run: python -B -X utf8 scripts/manifest.py
       - name: Verify digests, rebuild tables and check README figures
         run: python -B -X utf8 verify.py
+      - name: Rebuild the page plans and scalar GQA reference with g++
+        run: python -B -X utf8 ascend/host_check.py
       - name: Confirm verification left the archive unchanged
         run: git diff --exit-code HEAD --

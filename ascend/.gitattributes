@@ -1,0 +1,10 @@
+# Keep captured trial bytes and reference files unchanged on all platforms.
+*.csv whitespace=cr-at-eol
+copy/raw/** -text
+attention/raw/** -text
+traces/*.csv -text
+results/*.csv -text
+*.plan -text
+*.asc text eol=lf
+*.cpp text eol=lf
+*.py text eol=lf

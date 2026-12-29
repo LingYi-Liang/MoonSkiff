@@ -1,0 +1,5 @@
+study,mode,host_calls,copy_tasks,zero_size,unknown_direction
+copy,single,5504,5504,0,0
+copy,batch,432,5504,5504,5504
+attention,single,800,800,0,0
+attention,batch,54,800,800,800

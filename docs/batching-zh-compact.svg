@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="740" viewBox="0 0 660 740" role="img" aria-labelledby="title desc">
+<title id="title">批量搬运能省多少时间？</title><desc id="desc">R = 16 · RTX 5070 Ti 17.54% (12/12) · Ascend 910B2 0.08% (6/12)</desc>
+<defs><linearGradient id="sea" x2="1" y2="0.6">
+<stop stop-color="#081b30"/><stop offset="1" stop-color="#10344d"/>
+</linearGradient></defs>
+<rect width="660" height="740" rx="23" fill="url(#sea)"/>
+<g font-family="Arial, Helvetica, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">
+<g transform="translate(479 23)">
+  <path fill="#ffd580" d="M74 3a39 39 0 1 0 36 51A35 35 0 0 1 74 3Z"/>
+  <path fill="#9af0dc" d="M43 75 79 33Q71 56 76 75Z"/>
+  <path fill="#effff9" d="M82 26Q105 44 113 75L82 72Z"/>
+  <path fill="#60ddc4" d="M30 79Q77 84 130 77L114 88H50Z"/>
+  <path fill="none" stroke="#72dcd5" stroke-linecap="round" stroke-width="2"
+    d="M4 92H53M59 92H94M106 92H145M33 98H84M97 98H119M65 104H102"/>
+  <path fill="#f8e6bb" d="m119 8 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+  <circle cx="20" cy="38" r="2" fill="#b3ddf7"/>
+  <circle cx="101" cy="4" r="1.7" fill="#b3ddf7"/>
+</g>
+<text x="34" y="47" font-size="22" font-weight="600" text-anchor="start" fill="#54dfc7">8 层  ·  每向 64 MiB  ·  含注意力计算</text>
+<text x="34" y="121" font-size="39" font-weight="700" text-anchor="start" fill="#f4f9fd">批量搬运能省多少时间？</text>
+<path d="M34 180L626 180" stroke="#31516b" stroke-width="1.5"/>
+<text x="71" y="412.0" font-size="22" font-weight="500" text-anchor="end" fill="#b8cfe1">20%</text>
+<path d="M85 405.0L624 405.0" stroke="#31516b" stroke-width="1.5"/>
+<text x="71" y="458.8" font-size="22" font-weight="500" text-anchor="end" fill="#b8cfe1">15%</text>
+<path d="M85 451.8L624 451.8" stroke="#31516b" stroke-width="1.5"/>
+<text x="71" y="505.6" font-size="22" font-weight="500" text-anchor="end" fill="#b8cfe1">10%</text>
+<path d="M85 498.6L624 498.6" stroke="#31516b" stroke-width="1.5"/>
+<text x="71" y="552.4" font-size="22" font-weight="500" text-anchor="end" fill="#b8cfe1">5%</text>
+<path d="M85 545.4L624 545.4" stroke="#31516b" stroke-width="1.5"/>
+<text x="71" y="599.2" font-size="22" font-weight="500" text-anchor="end" fill="#f4f9fd">0%</text>
+<path d="M85 592.2L624 592.2" stroke="#7191a8" stroke-width="1.5"/>
+<text x="71" y="646.0" font-size="22" font-weight="500" text-anchor="end" fill="#b8cfe1">-5%</text>
+<path d="M85 639.0L624 639.0" stroke="#31516b" stroke-width="1.5"/>
+<text x="92.0" y="671" font-size="25" font-weight="600" text-anchor="middle" fill="#f4f9fd">1</text>
+<text x="197.0" y="671" font-size="25" font-weight="600" text-anchor="middle" fill="#f4f9fd">2</text>
+<text x="302.0" y="671" font-size="25" font-weight="600" text-anchor="middle" fill="#f4f9fd">4</text>
+<text x="407.0" y="671" font-size="25" font-weight="600" text-anchor="middle" fill="#f4f9fd">8</text>
+<text x="512.0" y="671" font-size="25" font-weight="600" text-anchor="middle" fill="#f4f9fd">12</text>
+<text x="617.0" y="671" font-size="25" font-weight="600" text-anchor="middle" fill="#f4f9fd">16</text>
+<text x="354.5" y="711" font-size="24" font-weight="400" text-anchor="middle" fill="#b8cfe1">每层连续段数 R</text>
+<polyline points="92.0,585.9 197.0,571.26 302.0,560.25 407.0,524.82 512.0,487.96 617.0,428.04" fill="none" stroke="#ffcb79" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="92.0" cy="585.9" r="7" fill="#ffcb79" stroke="#0d2840" stroke-width="2"/>
+<circle cx="197.0" cy="571.26" r="7" fill="#ffcb79" stroke="#0d2840" stroke-width="2"/>
+<circle cx="302.0" cy="560.25" r="7" fill="#ffcb79" stroke="#0d2840" stroke-width="2"/>
+<circle cx="407.0" cy="524.82" r="7" fill="#ffcb79" stroke="#0d2840" stroke-width="2"/>
+<circle cx="512.0" cy="487.96" r="7" fill="#ffcb79" stroke="#0d2840" stroke-width="2"/>
+<circle cx="617.0" cy="428.04" r="7" fill="#ffcb79" stroke="#0d2840" stroke-width="2"/>
+<text x="34" y="229" font-size="28" font-weight="700" text-anchor="start" fill="#ffcb79">RTX 5070 Ti</text>
+<text x="32" y="293" font-size="57" font-weight="700" text-anchor="start" fill="#f4f9fd">17.54%</text>
+<text x="34" y="331" font-size="23" font-weight="400" text-anchor="start" fill="#b8cfe1">R=16 · 12/12 胜 · 达标</text>
+<polyline points="92.0,590.88 197.0,591.9 302.0,594.98 407.0,590.77 512.0,595.69 617.0,591.45" fill="none" stroke="#54dfc7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<rect x="86.5" y="585.38" width="11" height="11" fill="#54dfc7" stroke="#0d2840" stroke-width="2"/>
+<rect x="191.5" y="586.4" width="11" height="11" fill="#54dfc7" stroke="#0d2840" stroke-width="2"/>
+<rect x="296.5" y="589.48" width="11" height="11" fill="#54dfc7" stroke="#0d2840" stroke-width="2"/>
+<rect x="401.5" y="585.27" width="11" height="11" fill="#54dfc7" stroke="#0d2840" stroke-width="2"/>
+<rect x="506.5" y="590.19" width="11" height="11" fill="#54dfc7" stroke="#0d2840" stroke-width="2"/>
+<rect x="611.5" y="585.95" width="11" height="11" fill="#54dfc7" stroke="#0d2840" stroke-width="2"/>
+<text x="338" y="229" font-size="28" font-weight="700" text-anchor="start" fill="#54dfc7">Ascend 910B2</text>
+<text x="336" y="293" font-size="57" font-weight="700" text-anchor="start" fill="#f4f9fd">0.08%</text>
+<text x="338" y="331" font-size="23" font-weight="400" text-anchor="start" fill="#b8cfe1">R=16 · 6/12 胜 · 未决</text>
+</g>
+</svg>

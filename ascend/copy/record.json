@@ -1,0 +1,10 @@
+{
+  "soc": "Ascend910B2",
+  "cann": "9.1.0",
+  "python": "3.12.16",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "sources": {
+    "probe.cpp": "a5e23572b56fb42ffa0c23d5e8b2dc612cbf97fed18b6df2fb3a433fd3769d0b",
+    "run.py": "a9abd60a74bd1c0b80e12c4838da9380e5cbcf9b3dba6981d76a748ec889bb04"
+  }
+}

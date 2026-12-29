@@ -1,0 +1,2 @@
+soc=Ascend910B2 logical_device=0
+PASS smoke trace_rows=252 validations=24

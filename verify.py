@@ -1,4 +1,4 @@
-"""Rebuild MoonSkiff's seven studies offline. No installs or GPU use."""
+"""Check CUDA and Ascend evidence offline. No installs or device execution."""
 
 import sys
 from pathlib import Path
@@ -27,9 +27,8 @@ if __name__ == "__main__":
             cwd=ROOT,
             check=True,
         )
-    run(
-        [sys.executable, "-B", "-X", "utf8", "scripts/refill_figure.py", "--check"],
-        cwd=ROOT,
-        check=True,
-    )
-    print("All seven studies verified.")
+    for check in ("ascend/check.py", "ascend/check_trace.py"):
+        run([sys.executable, "-B", "-X", "utf8", check], cwd=ROOT, check=True)
+    for chart in ("scripts/refill_figure.py", "scripts/compare_figure.py"):
+        run([sys.executable, "-B", "-X", "utf8", chart, "--check"], cwd=ROOT, check=True)
+    print("Verified seven CUDA studies and two Ascend studies.")

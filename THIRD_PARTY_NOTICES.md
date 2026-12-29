@@ -42,6 +42,12 @@ and font files are not bundled with the results.
 
 - GPU programs use the NVIDIA CUDA Toolkit, runtime, cuBLAS, CUPTI and driver
   utilities under [NVIDIA's terms](https://docs.nvidia.com/cuda/eula/index.html).
+- Ascend programs use Huawei CANN, the BiSheng compiler, Ascend C,
+  AscendCL and msprof. These are external tools subject to their own terms.
+  The [published extracts](ascend/traces/) contain measurements of the
+  synthetic workload. No vendor headers, runtime libraries or profiler
+  binaries are distributed. See the [CANN Runtime project](https://gitcode.com/cann/runtime)
+  and [MindStudio Profiler](https://gitcode.com/Ascend/msprof).
 - Some reference checks and attention comparisons use
   [PyTorch](https://github.com/pytorch/pytorch/blob/main/LICENSE),
   [NumPy](https://github.com/numpy/numpy/blob/main/LICENSE.txt) and

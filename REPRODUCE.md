@@ -1,6 +1,8 @@
 # Reproduction
 
-For sparse refill, see [Round 5 static plans](round5/REPRODUCE.md), [Round 6 dynamic plans](round6/REPRODUCE.md) and [Round 7 overlap with attention and GEMM](round7/REPRODUCE.md). The top-level verifier includes all seven studies and their controls.
+For the headline comparison, see [CUDA Round 4](#write-and-eviction-round-4) and [Ascend C on 910B2](ascend/REPRODUCE.md). The two measured paths use the same page maps and trial order.
+
+For sparse refill, see [Round 5 static plans](round5/REPRODUCE.md), [Round 6 dynamic plans](round6/REPRODUCE.md) and [Round 7 overlap with attention and GEMM](round7/REPRODUCE.md). The top-level verifier includes all seven CUDA studies, their controls and both Ascend studies.
 
 Use Python 3.12 at the project root. No installation, GPU or network is required to reconstruct the archived numerical tables.
 
@@ -10,19 +12,22 @@ python3 -B -X utf8 verify.py
 
 The verifier checks raw-file digests, trial coverage, geometry, archived validation records and derived tables. It cannot revalidate GPU outputs without rerunning the benchmarks. Round 1's HTML is reconstructed. The existing static PNGs are checked by digest. No clocks are locked.
 
-### Rebuild the README figures
+## Rebuild the figures
+
+The [batching chart](scripts/compare_figure.py) reads the [paired wall-time comparisons](ascend/results/batching.csv). Run `python3 -B ascend/check.py --write` to rebuild the Ascend tables from the recorded runs.
 
 The [figure generator](scripts/refill_figure.py) uses the packed, 32-miss attention window in [trace T](round7/results/timeline.csv). It reads median kernel durations and overlap fractions from the table. Trace U is an independent repeat. Both traces are reconstructed from CUPTI intervals during verification. The chart compares the main per-layer gather with a leader-only control and a 16-block bundle. Bundling and block count change together in this comparison.
 
 ```sh
+python3 -B scripts/compare_figure.py --check
 python3 -B scripts/refill_figure.py --check
 ```
 
 Omit `--check` to regenerate the English and Chinese SVGs for wide and narrow screens.
 
-### Maintain the archive
+## Maintain the archive
 
-[CPU-only CI](.github/workflows/verify.yml) checks that every tracked file except `SHA256SUMS` appears in the manifest, runs the verifier and checks for changes to tracked content. It does not build CUDA code or fetch vLLM sources. The maintainer command below uses Git to enumerate files and reads their bytes from the working tree. Stage intentional changes, including any new paths, before running it.
+[CPU-only CI](.github/workflows/verify.yml) checks that every tracked file except `SHA256SUMS` appears in the manifest, runs the verifier, rebuilds the [host controls](ascend/host_check.py) with g++ and checks for changes to tracked content. It does not build device code or fetch vLLM sources. The maintainer command below uses Git to enumerate files and reads their bytes from the working tree. Stage intentional changes, including any new paths, before running it.
 
 ```bash
 python3 -B -X utf8 scripts/manifest.py --write

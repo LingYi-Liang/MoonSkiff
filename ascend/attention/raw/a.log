@@ -1,0 +1,43 @@
+soc=Ascend910B2
+input 216883482842259863 query 14456844803813706350
+AscendC AIV 48 cores; BF16 in; FP32 accumulate and output
+FP64 points=3072 max=4.1752365e-08 relative_l2=1.966548947e-07
+output=9842006199484306840
+PASS permute and missing KV sentinel
+checked 28 s=0 r=8
+checked 56 s=0 r=16
+checked 84 s=0 r=1
+checked 112 s=0 r=4
+checked 140 s=0 r=2
+checked 168 s=0 r=12
+checked 196 s=1 r=1
+checked 224 s=1 r=16
+checked 252 s=1 r=8
+checked 280 s=1 r=12
+checked 308 s=1 r=4
+checked 336 s=1 r=2
+checked 364 s=2 r=16
+checked 392 s=2 r=1
+checked 420 s=2 r=2
+checked 448 s=2 r=8
+checked 476 s=2 r=12
+checked 504 s=2 r=4
+checked 532 s=3 r=1
+checked 560 s=3 r=4
+checked 588 s=3 r=16
+checked 616 s=3 r=2
+checked 644 s=3 r=8
+checked 672 s=3 r=12
+checked 700 s=4 r=8
+checked 728 s=4 r=16
+checked 756 s=4 r=2
+checked 784 s=4 r=4
+checked 812 s=4 r=1
+checked 840 s=4 r=12
+checked 868 s=5 r=4
+checked 896 s=5 r=12
+checked 924 s=5 r=16
+checked 952 s=5 r=2
+checked 980 s=5 r=8
+checked 1008 s=5 r=1
+PASS full timed=1008 checks=1008

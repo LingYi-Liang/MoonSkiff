@@ -1,35 +1,26 @@
 # MoonSkiff · 月舟
 
-[简体中文](README.zh-CN.md) · [Studies](FINDINGS.md) · [Reproduce](REPRODUCE.md) · [Apache 2.0](LICENSE)
+[简体中文](README.zh-CN.md) · [Results](FINDINGS.md) · [Reproduce](REPRODUCE.md) · [Apache 2.0](LICENSE)
 
-**What does KV cache refill cost when it overlaps attention?** MoonSkiff is a CUDA benchmark that replays host-to-GPU transfers alongside attention and GEMM. It times both streams to completion and traces the kernels in separate runs.
+**Does batching KV transfers speed up the whole attention step?** MoonSkiff replays the same page maps on CUDA and Ascend C, timing KV writes, host offload, reload and grouped-query attention (GQA).
 
 <picture>
-  <source media="(max-width: 640px)" srcset="docs/refill-en-compact.svg">
-  <img src="docs/refill-en-wide.svg" alt="RTX 5070 Ti, CUPTI trace T. Attention took 137.9 µs with no follower copies, 171.2 µs with per-layer copies at 99.3% overlap, and 139.0 µs with bundled copies at 99.8% overlap.">
+  <source media="(max-width: 640px)" srcset="docs/batching-en-compact.svg">
+  <img src="docs/batching-en-wide.svg" alt="Time saved by batching both directions at 16 contiguous runs per layer. RTX 5070 Ti saved 17.54% and won 12 of 12 paired sweeps. Ascend 910B2 showed a 0.08% difference and won 6 of 12, inconclusive.">
 </picture>
 
-The first layer ran attention while the next three refilled their caches. With one copy kernel per layer, **99.3% of active copy time** coincided with attention. Attention itself took **24% longer** than it did without those copies. A second trace measured 138.1 → 171.6 µs at 99.2% overlap.
+Each point compares batching with individual copies **on the same machine**. The two runs use the same 504 page maps and 2,016 trial positions. The hosts, memory links and attention kernels differ.
 
-[Trace data](round7/results/timeline.csv) · [Interval calculation](round7/timeline.py) · [CUDA kernels](round7/refill.cuh) · [Measurement protocol](round7/PROTOCOL.md)
-
-## Same bytes, different payoff
-
-In a separate test, we timed a **four-layer replay** including attention and projection. Each layer refilled 2,048 rows (2.25 MiB) across 32 requests. We varied how those misses were distributed and compared one 64-block launch per follower with a single 16-block launch for all three followers.
-
-| Requests × misses | Baseline | Bundled | Paired savings |
+| 16 runs per layer | Individual | Batched | Batched wins |
 | --- | ---: | ---: | ---: |
-| 32 × 64 | 869.9 µs | 807.1 µs | **7.1–7.2%** |
-| 16 × 128 and 16 × 0 | 822.8 µs | 808.7 µs | 1.6–1.8% |
-| Same requests, reordered | 820.8 µs | 807.2 µs | 1.5–1.7% |
+| RTX 5070 Ti · CUDA V4 | 3.324 ms | **2.741 ms** | 12/12 |
+| Ascend 910B2 · AIV | 12.960 ms | 12.950 ms | 6/12 · inconclusive |
 
-**The baseline moved most.** The bundled kernel stayed near 808 µs per step. Its advantage over the [pinned vLLM gather](round7/raw/pins.json) cleared the decision threshold only for uniform misses. Reducing the grid from 64 to 16 blocks without bundling already saved 5.3–5.4% there.
+On the 910B2, batching cut host copy calls from **256 to 9**. The independent `msprof` trace still showed **256 device copy tasks** in both cases. Submission got faster in all 12 paired sweeps, but the complete step had no clear winner at any of the six fragmentation levels.
 
-Each time is the median across 48 seeds. Each seed uses the middle of three runs, timed over 12 steps and reported per step. Savings are paired by seed. The range spans two 24-seed batches, each requiring ≥5% median savings and ≥21 wins. Only the last two rows isolate request order.
+[All six points](ascend/results/batching.csv) · [Paired sweeps](ascend/results/sweeps.csv) · [Ascend C kernel](ascend/attention/native.asc) · [CUDA replay](round4/dynamic/replay.cu) · [Trace analysis](ascend/README.md)
 
-[Raw samples](round7/skew/raw/) · [Timings](round7/skew/results/timing.csv) · [Paired comparisons](round7/skew/results/pairs.csv) · [Request construction](round7/skew/PROTOCOL.md)
-
-## Rebuild the evidence without a GPU
+## Check the data locally
 
 From the repository root with Python 3.12, run
 
@@ -37,17 +28,17 @@ From the repository root with Python 3.12, run
 python3 -B -X utf8 verify.py
 ```
 
-The verifier checks file hashes, recomputes the tables for all seven studies and rebuilds the charts from recorded data. It uses the standard library, with no downloads. [Rerunning device kernels](REPRODUCE.md) is a separate step.
+No accelerator, downloads or third-party packages are needed. The verifier checks the archive, matches maps and trial order, recalculates results and checks the figures. For new device measurements, see the [CUDA instructions](REPRODUCE.md) and the [Ascend instructions](ascend/REPRODUCE.md).
 
-## Which comparison do you need?
+## Other experiments
 
-| Engineering question | Reproducible control |
+| Question | What we measured |
 | --- | --- |
-| Should I change the KV layout? | [Rounds 1–2](FINDINGS.md#inspect-or-reproduce) vary packing and the GQA kernel. [Round 3](round3/PROTOCOL.md) fixes physical layout and changes only when attention can start. |
-| Can batching replace a layout change? | [Round 4](round4/challenge/PROTOCOL.md) counts writing, eviction, reload and attention with two consumers, including FlashInfer FA2. |
-| Can the CPU prepare the copies cheaply enough? | Compare a [prebuilt list](round5/PROTOCOL.md) with [dynamic resolution, readback and submission](round6/PROTOCOL.md). The device gather won 17 of 18 dynamic cases. |
-| Should the runtime switch strategies under load? | [Round 7](round7/holdout/PROTOCOL.md) confirmed a reversal between two methods with GEMM. No stable change of the overall winner among seven methods was established. |
+| Does a faster attention kernel change the best layout? | [Five GQA kernels](round2/README.md) changed the nominal winner at 65 of 192 points. One change survived the full decision rule and retest. |
+| How soon should attention start? | With [layout and copy order fixed](round3/PROTOCOL.md), releasing each layer beat waiting for all eight in 763 of 768 comparisons. |
+| Can the host plan copies cheaply enough? | With [dynamic resolution and index readback](round6/README.md), the device gather won 17 of 18 cases. |
+| Does 99% overlap mean the copy is free? | In a [separate sparse replay](FINDINGS.md#overlap-interference-and-request-mix), 99.3% of follower copy time overlapped attention. Attention took 24% longer. |
 
-**Scope** · One RTX 5070 Ti, synthetic requests, unlocked clocks. These are controlled replays with CUDA kernels. No full-model serving latency, throughput, Ascend results or cross-device speedups have been measured.
+**Scope** · Seven CUDA studies and two Ascend studies on synthetic inputs, with one card per system. The comparison measures the effect of a change within each implementation. It cannot isolate chip architecture, rank peak hardware performance or predict model-serving throughput.
 
-[v0.1 research preview](FINDINGS.md) · [Reproduction and environment](REPRODUCE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Study index](FINDINGS.md#inspect-or-reproduce) · [Measurement rules](ascend/README.md#how-to-read-a-win) · [Third-party notices](THIRD_PARTY_NOTICES.md)

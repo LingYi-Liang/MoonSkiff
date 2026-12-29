@@ -1,0 +1,16 @@
+{
+  "soc": "Ascend910B2",
+  "cann": "9.1.0",
+  "python": "3.12.16",
+  "compiler": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.4) 11.4.0",
+  "sources": {
+    "native.asc": "a719d1ca5443d4edbc4bed589579e5f64e21f0fe1fdc754ce7058048f06e93f1",
+    "replay.cpp": "138f9219aa358ca84fe2d5eafaf02abf4f6e09c482ef0da37ca148d84134cd04",
+    "controller.py": "aad9ba0f6b0e72ee6179fddc82e62ee9ab33b7a6b66338005e783ea843152ffd",
+    "a.plan": "e080f75750192ad25abba0ee8a86de7f02baae723df46120b36439f9385505a9",
+    "b.plan": "7adb5716d2b34af8ba5ad4868790c0a7cdb5e8c11c0b6991f6a9e07e05140168"
+  },
+  "machine": "aarch64",
+  "executable_sha256": "0c433bb4573379b4c5002b168436ed79cd0f7887a27cf0cc8ed40f7d7fbcb430",
+  "kernel_library_sha256": "0222a5df86aa96fb3ad6a64fb56442e7f0dd767ec7b349a047eb98ae8bfe39c2"
+}

@@ -1,12 +1,21 @@
-# MoonSkiff · Seven KV cache experiments
+# MoonSkiff · KV cache experiments
 
 [Overview](README.md) · [中文](README.zh-CN.md) · [Study index](#inspect-or-reproduce) · [Reproduction](REPRODUCE.md)
 
-Rounds 1–4 follow a dense prefix from host memory to attention. Rounds 5–7 examine sparse decode with the vLLM HiSparse gather. All measurements come from a single RTX 5070 Ti. The sections below start with the most complete replay, then work back through the controls.
+## Batching on CUDA and Ascend
+
+The [Ascend studies](ascend/README.md) pair a transfer-only control with an Ascend C reproduction of the CUDA Round 4 dynamic experiment. At 16 runs per layer, batching both directions saved 17.54% on an RTX 5070 Ti and had an inconclusive 0.08% difference on an Ascend 910B2. Host submission time dropped in both implementations. [Paired observations](ascend/results/sweeps.csv) · [Decision rule](ascend/README.md#how-to-read-a-win)
+
+The seven CUDA studies below were measured on one RTX 5070 Ti. Rounds 1–4 follow a dense prefix from host memory to attention. Rounds 5–7 examine sparse decode with the vLLM HiSparse gather.
 
 ## Overlap, interference and request mix
 
 Round 7 keeps the miss plan on the GPU. One leader and three follower layers share the indices. The consumer runs indexed BF16 attention and cuBLAS projection with explicit per-layer dependencies. We time the joined work and independently trace GPU kernel intervals.
+
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/refill-en-compact.svg">
+  <img src="docs/refill-en-wide.svg" alt="In CUPTI trace T, median attention time rose from 137.9 to 171.2 microseconds with per-layer refill, despite 99.3% copy overlap.">
+</picture>
 
 In the attention-only window the leader runs attention while three follower layers refill. In trace T the per-layer kernel overlapped attention for 99.3% of its combined active time. Median attention time rose from 137.944 to 171.178 µs. In trace U it rose from 138.105 to 171.564 µs at 99.2% overlap. Intervals between kernels are excluded from the denominator. These traces do not identify the constrained resource.
 
@@ -69,6 +78,8 @@ Python 3.12 standard library only for offline verification. GPU builds for round
 
 | Study | Question | Inputs and results |
 |---|---|---|
+| Ascend · copy | Does batching pinned transfers reduce completion time? | [Driver](ascend/copy/probe.cpp) · [Copy summary](ascend/copy/raw/summary.csv) |
+| Ascend · attention | Does the CUDA Round 4 result transfer to the 910B2 replay? | [Kernels](ascend/attention/native.asc) · [Study](ascend/README.md) · [中文](ascend/README.zh-CN.md) · [Timings](ascend/results/comparisons.csv) |
 | 1 | How do prepacking and readiness together affect performance? | [Protocol](protocol/ROUND1.md) · [Summary](SUMMARY.md) · [中文](ROUND1.zh-CN.md) · [Raw](runs/) |
 | 2 | Does improving the CUDA consumer change the preferred packing? | [Five kernels](round2/README.md) · [Protocol](round2/PROTOCOL.md) · [Results](round2/results/) |
 | 3 | Which effects survive constant layout, byte count and copy sequence? | [Protocol](round3/PROTOCOL.md) · [Paged FA2](round3/bench.py) · [Gates](round3/results/gates.csv) · [Kernel timings](round3/results/compute.csv) · [Raw](round3/raw/) |
@@ -82,4 +93,4 @@ Python 3.12 standard library only for offline verification. GPU builds for round
 
 Rounds 1–4 use eight ordered layers, 2,048 prefix tokens per layer, 16 query heads, eight KV heads and head dimension 128. Q counts query rows. All prefix pages participate. Inputs are BF16. Rounds 1–3 exclude packing. Round 4 includes layout formation and eviction, starting from device-resident projections. Graph construction, FlashInfer planning, memory allocation and page selection are outside the timer. Round 5 isolates a single sparse decode refill without the attention consumer. The synthetic inputs contain no external weights or user traces. The desktop GPU was shared and clocks were unlocked.
 
-For BF16, an initial 0.002 absolute-only criterion failed on one FlashInfer output at Q=128. The formal runs used the same mixed bound for both BF16 consumers plus relative L2 < 0.005. [Archived errors](round3/results/summary.json) include the original failures. No full-model latency, throughput, cross-hardware speedup or Ascend result has been measured.
+For BF16, an initial 0.002 absolute-only criterion failed on one FlashInfer output at Q=128. The formal runs used the same mixed bound for both BF16 consumers plus relative L2 < 0.005. [Archived errors](round3/results/summary.json) include the original failures. No full-model latency, throughput or cross-hardware speedup is claimed.
