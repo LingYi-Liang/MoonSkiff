@@ -33,5 +33,9 @@ jobs:
         run: python -B -X utf8 verify.py
       - name: Rebuild the page plans and scalar GQA reference with g++
         run: python -B -X utf8 ascend/host_check.py
+      - name: Validate experimental consumers on CPU without CANN
+        run: |
+          python -B -X utf8 ascend/consumer/tests/test_controls.py
+          python -B -X utf8 ascend/consumer/host_check.py --quick
       - name: Confirm verification left the archive unchanged
         run: git diff --exit-code HEAD --

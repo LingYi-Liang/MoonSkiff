@@ -2,6 +2,8 @@
 
 [中文](README.zh-CN.md) · [Reproduce](REPRODUCE.md) · [CUDA control](../round4/dynamic/PROTOCOL.md) · [All timings](results/comparisons.csv)
 
+The [v0.2 experimental consumers](consumer/README.md) keep this replay fixed and vary the attention kernel. Their NPU measurements are pending. All results below are from v0.1.
+
 At 16 contiguous runs per layer, batching both directions cut the CUDA replay from 3.324 to 2.741 ms. On the Ascend replay the corresponding medians were 12.960 and 12.950 ms. In that second case each implementation won six paired sweeps. There is no reliable evidence of a full-cycle gain on this Ascend setup.
 
 ## What is matched?
