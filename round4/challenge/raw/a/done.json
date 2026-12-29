@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-28T21:18:50.916308+00:00",
+  "records": 4032,
+  "checks": 576,
+  "files": {
+    "env.json": "e1c96e8c9c55139868271e1b5e26081155391ffa6a795bf5fceabc6cc2232b4e",
+    "geometry.csv": "7a77a1c73acf3e76fed98a9d41535232948e432d92be880050f59ffb63a9cda6",
+    "checks.csv": "ca42aa35c783e76dcb6d4ae56a44e02fed14a9b2f25266bbec974ecafc0363fe",
+    "timing.csv": "ab8c519fa471a0c2f3a493cbf0ae489a7f2be6847d18d344ba9b630d2c8ca27c"
+  }
+}

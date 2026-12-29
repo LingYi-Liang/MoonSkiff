@@ -1,0 +1,10 @@
+NVIDIA GeForce RTX 5070 Ti
+sweep 0 trials 1568
+sweep 1 trials 3136
+sweep 2 trials 4704
+sweep 3 trials 6272
+sweep 4 trials 7840
+sweep 5 trials 9408
+sweep 6 trials 10976
+sweep 7 trials 12544
+PASS bridge 12544 1792

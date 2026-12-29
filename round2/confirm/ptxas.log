@@ -1,0 +1,31 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN2kv3opt6pairedILi2EEEvPK13__nv_bfloat16S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _ZN2kv3opt6pairedILi2EEEvPK13__nv_bfloat16S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8320 bytes smem
+ptxas info    : Compile time = 40.967 ms
+ptxas info    : Compiling entry function '_ZN2kv3opt6pairedILi1EEEvPK13__nv_bfloat16S4_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _ZN2kv3opt6pairedILi1EEEvPK13__nv_bfloat16S4_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 4160 bytes smem
+ptxas info    : Compile time = 10.247 ms
+ptxas info    : Compiling entry function '_ZN2kv3opt11shared_pageEPK13__nv_bfloat16S3_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _ZN2kv3opt11shared_pageEPK13__nv_bfloat16S3_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 95 registers, used 1 barriers
+ptxas info    : Compile time = 74.084 ms
+ptxas info    : Compiling entry function '_ZN2kv3opt5tile8EPK13__nv_bfloat16S3_Pfiii' for 'sm_120'
+ptxas info    : Function properties for _ZN2kv3opt5tile8EPK13__nv_bfloat16S3_Pfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 138 registers, used 0 barriers
+ptxas info    : Compile time = 100.063 ms
+ptxas info    : Compiling entry function '_ZN2kv11merge_pagesEPKfPf' for 'sm_120'
+ptxas info    : Function properties for _ZN2kv11merge_pagesEPKfPf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers
+ptxas info    : Compile time = 6.631 ms
+ptxas info    : Compiling entry function '_ZN2kv12partial_attnEPK13__nv_bfloat16S2_Pfii' for 'sm_120'
+ptxas info    : Function properties for _ZN2kv12partial_attnEPK13__nv_bfloat16S2_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 2080 bytes smem
+ptxas info    : Compile time = 8.281 ms

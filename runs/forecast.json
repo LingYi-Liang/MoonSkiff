@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-28T19:07:01.284454+00:00",
+  "inputs": {
+    "protocol/ROUND1.md": "71459425c9758bba206e2350f791330a466cef2e28f14b35fda439840eefb00a",
+    "scripts/run.py": "d7ab78a62e5c0fe237bf765f58f1fe7e27b90caf72c4f22ca0dc71754eabbfa9",
+    "scripts/forecast.py": "709a304271e6c2078b9c5651b9064bd9cc7f4ef6823f8966de0a3f9bec51e887"
+  },
+  "calibration": "98cc997a67a039a07ed8be65dada0e93e2982362d29528ca1c4594f740726f5a",
+  "predictions": "05e7f1cc77213a9c052f636adb282ab0ad4b3edc5df7418cfa8418f71cd6eab4",
+  "n_per_mode": 96,
+  "n_held_out_per_mode": 68
+}

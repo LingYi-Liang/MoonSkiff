@@ -1,0 +1,116 @@
+{
+  "changed_files": {
+    "results/index.html": {
+      "export": "ace3c6be0b267e86ffbc2994b177fad0d6ccb4e7534510bc767c3969d5c9248b",
+      "original": "b742824b2fef201f92679df173527c30b9af511a48ff7f6d72be3f8a26e6b7cd"
+    },
+    "results/verified.json": {
+      "export": "67ee909d758a28f40d867b100c7fa6bc46bacdfd181ad09265243af2f5f98f3e",
+      "original": "e0c65e70b808815fce2ab0f730fd7eb0c687c6d03c704faefb22a7c49bfea278"
+    },
+    "round2/.gitattributes": {
+      "export": "a1dbca7376ddd306447b84df3902c7681b3c5eeffb5b66a475464fbc29091ad1",
+      "original": "bd47957b169a5469978edb4acb01ce39735a4828ecb7d7b44b024f8bbdc01678"
+    },
+    "round2/README.md": {
+      "export": "319b8eba906cb31e2719d8480811d5f359ad287f52a619f41251eeab81f72751",
+      "original": "2a55c46d746a7492540febdd1ac76b52581477bf35e5cb9c0f7e2571fa9f1db0"
+    },
+    "round2/a/done.json": {
+      "export": "540067466e2b160c8a97bf756884b7735a7fb7931872b980a2c72ce9276cb213",
+      "original": "ce165fb9f33927abc97deeaf150cf82ed3f4c2e3eabb58e1eb8dbc649bd49885"
+    },
+    "round2/a/manifest.json": {
+      "export": "680fe3eb21c65d870c2e953816988f80aa08eabd1c2b8b86ce6c4a6c65936345",
+      "original": "ff549f5c72c039a660d894206649ccbe6b64cf8e005ac52edb2a99572b581c02"
+    },
+    "round2/b/done.json": {
+      "export": "8281bd62d3d0bbe7a59afd1e3448dec2361bcf601b1fb3be2963d8429091d464",
+      "original": "622f91b8984b29f08fbb4d4d13e7e103d4a4ad0734f7587e4071b4ecf6a30ca7"
+    },
+    "round2/b/manifest.json": {
+      "export": "3f317260be5e04700c6e7b6a31ee5fc457d8e87f06348e0e1c06a605ce98da12",
+      "original": "c3f135ec13d4c87d0d0b3f336745e0c09f06342eafc39aa8eabb7932a236af47"
+    },
+    "round2/check.py": {
+      "export": "be060471b68ce20ac2714b5755e239003006a3b950b54e7c85470a8eb522a484",
+      "original": "96a6db71e3698ba888a3fd742ef372297e884e77c73ed09064771d3ba439af96"
+    },
+    "round2/confirm/done.json": {
+      "export": "6ae60ba3ec2d222fa9c6c1b62c90a87e85fc8dd5c52b739f6dc86e75325b88e3",
+      "original": "838c90875715ede3f83922a70f52551b34b68afb08daf35d51705c08c25f3bbd"
+    },
+    "round2/confirm/manifest.json": {
+      "export": "44fa9febf9bdc25ce8a3e5ed363d453ae4fa5a197c724247aa7bd1cd93603b44",
+      "original": "54d72a9f99f66e1fefceb9db6df26e8da23963eab91d8264fab475ddff8832c3"
+    },
+    "round2/launch.py": {
+      "export": "dedb6379d050cdd97e36cf12dd7d1f220be0e0fcddf7a1779a5fee6dd29d4549",
+      "original": "c7069e17c98b17b65d57dd7ab54a00b56a631f000fddaeb0e69020270e79eaad"
+    },
+    "runs/barrier/complete.json": {
+      "export": "fb0031a864d2a1e36b86d7648595a2b1fa0013a9c17dab1aedb7e5aa7234f3f0",
+      "original": "bf968a5d282209fb39d1f7a58810419c4c0dabe4fa7b68f21ab235f14a0dd0d8"
+    },
+    "runs/barrier/manifest.json": {
+      "export": "a32b4ba39ffa236107d219a4fb78d6d8e7fc7f3ee8656e9c74a72b4ae5b21cbd",
+      "original": "3de9ff0bd55d67f5a478833772db5b4c7a4ddd84747780983e909a2785f74528"
+    },
+    "runs/calibration/complete.json": {
+      "export": "b60552296ccb1a92c58702df0d709c37c7e51f9e5a8d3310729387ee74ef02b3",
+      "original": "1b64a982dd82d1bc1e556862d9be3a1fb16a67c01dc414d115a15f0725ce7fad"
+    },
+    "runs/calibration/manifest.json": {
+      "export": "43b640a0a7324e88f1af3cab2494e948a1967c4c02eded6aabeb52cf3dc71fee",
+      "original": "6ed2cec7d39a307fd6dba53a1a8689b7fae0b73b8a182747e0f093b4f95c679b"
+    },
+    "runs/followup/complete.json": {
+      "export": "f022f863be5be1285d9490c5a6f0c0e9f5c211438c52b23cb02be27ca3fbf383",
+      "original": "cbd54b6b7e58e1d65334b205afbf65135d05d9350a8d6be3bb4a33ba2cd73146"
+    },
+    "runs/followup/manifest.json": {
+      "export": "5154ec05eb330250b6940ece465f68a52de5c0e32378198bbf0bca79b82378f0",
+      "original": "2cf6ebc46a74ea357e4d269102c149d3901cdfdc1fc55b40df3faf5c4c3e5e73"
+    },
+    "runs/forecast.json": {
+      "export": "820e87009dfd7fa3dabe9fac1127d074b1fd9449b6650eed9754a59a4708ed1d",
+      "original": "25487d698246da3e6860525dc3fdf38bd5d7264512dce69eae4b49cc3d8c7d3d"
+    },
+    "runs/session-a/complete.json": {
+      "export": "aa4a383434cd1e049d9a9a902faafb5158275933254ba5143653856126668145",
+      "original": "d33658760c6c2a03601d1b25bf9b7391b40ebfb2b79a6e5ecfeffb1253e239a9"
+    },
+    "runs/session-a/manifest.json": {
+      "export": "a75aaca65754f628e03f65153807cb94ca8823df73ef37ce015b450a4cf7a7c7",
+      "original": "5b7494e385985207af2018a80a628655642246e562bd1cd6750094dd8d0165ec"
+    },
+    "runs/session-b/complete.json": {
+      "export": "ef9842ebe75d379b4235a8a68a8c65920c422e4e176ed23a146657f816e09c30",
+      "original": "8794d0ca0d88a3b30cf73fd872fda971efa2a791adb34ef6f2e1b0008dd57f6d"
+    },
+    "runs/session-b/manifest.json": {
+      "export": "f1a925f65c6b6f873a015c28ae032d6a4ca5f888ee5bdd2c1cee0c9a78803788",
+      "original": "eef26feee003fc697216e044388b534ad62b01609fbe9c023937ca90e49a55c2"
+    },
+    "scripts/followup.py": {
+      "export": "b95b81a5a458f475c5653afaf8cdbd20bb4851972c3e2a326450d554a7dedf30",
+      "original": "7a2108841339e95c68760e1fb57289c03271dc00af1513305e4eca1833e8382c"
+    },
+    "scripts/run.py": {
+      "export": "d7ab78a62e5c0fe237bf765f58f1fe7e27b90caf72c4f22ca0dc71754eabbfa9",
+      "original": "f9ad90932d595a6f2e0f91285b7b8022a33e164debf5cb5cedc9f8b015e92743"
+    },
+    "scripts/verify.py": {
+      "export": "3277aa378a7e80dc9fa1fadedbc224425c70b593ba90e108fca13d66675652e5",
+      "original": "7a0ee86fb8f3e250b3beb85ba0a06aa419ce84f062a33ea93f96b4bba58421a6"
+    }
+  },
+  "export_note": "The WSL distribution name is a placeholder. Old launcher defaults, metadata references and their dependent digests were normalized for this export. Archive digests below predate export. Generated text comparisons tolerate CRLF/LF. Windows-only wrappers are omitted.",
+  "raw_note": "Timings, validation records, measured geometry, reference outputs, selected gates, forecasts and all numerical CSV files are byte-for-byte copies. No time or prediction was edited.",
+  "source_manifests": {
+    "SHA256SUMS": "6e5a857c79cf68769aca672ab8d24134be076aa7d1cc767ae8628c1b812994b5",
+    "round2/SHA256SUMS": "35fa2c4b93f310719d61941eac67224b3de182b990028a195545259d9e234b79",
+    "round3/SHA256SUMS": "714036c1b637e165129ade98f3727fcd6c46ef569cf6a51a2b29e3b407642d12",
+    "round4/SHA256SUMS": "fd192e4db5f26140117b98cf1a1c4c5b1f9536ce636a4075926ea98632c26549"
+  }
+}

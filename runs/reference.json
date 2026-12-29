@@ -1,0 +1,19 @@
+{
+  "reference": "NumPy CPU FP64 matmul, full softmax; no page partition",
+  "numpy": "2.3.5",
+  "shape": [
+    8,
+    128,
+    16,
+    128
+  ],
+  "elements": 2097152,
+  "max_abs": 2.0375345433087944e-07,
+  "mean_abs": 9.95357951734302e-09,
+  "atol": 2e-05,
+  "rtol": 0,
+  "kernel_layout": 8,
+  "fragments": 16,
+  "binary_sha256": "ab231538e2be28f3ffa13719f7deeeef45b9344833f601021d73fe3ba37dca7d",
+  "output_sha256": "a702f167f30671aa41cb1785977363bb7088ce4c17bc44e3760ede4e6ced3345"
+}

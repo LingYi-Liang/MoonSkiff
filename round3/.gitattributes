@@ -1,0 +1,8 @@
+# Preserve the original bytes of Windows and Linux records.
+raw/** -text
+results/** -text
+*.py text eol=lf
+*.sh text eol=lf
+*.cu text eol=lf
+*.md text eol=lf
+SHA256SUMS text eol=lf

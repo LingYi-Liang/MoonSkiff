@@ -1,0 +1,256 @@
+{
+  "a": {
+    "binary_sha256": "c8b55adb6005c606799d95e59f0174fe1bb2fefe1881ef3e1bd3c9e160987ce3",
+    "checks": 600,
+    "driver": "621.01",
+    "end": "2026-12-28T21:11:43.049093+00:00",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "max_spot_error": 3.78963321e-07,
+    "max_temp_c": 53.64,
+    "min_free_mib": 7007.0,
+    "seed": 61417,
+    "start": "2026-12-28T21:10:11.800834+00:00",
+    "timings": 4200
+  },
+  "b": {
+    "binary_sha256": "c8b55adb6005c606799d95e59f0174fe1bb2fefe1881ef3e1bd3c9e160987ce3",
+    "checks": 600,
+    "driver": "621.01",
+    "end": "2026-12-28T21:13:13.857719+00:00",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "max_spot_error": 3.78963321e-07,
+    "max_temp_c": 52.84,
+    "min_free_mib": 7046.0,
+    "seed": 94747,
+    "start": "2026-12-28T21:11:43.153254+00:00",
+    "timings": 4200
+  },
+  "primary": [
+    {
+      "a_ratio": 0.48667,
+      "after": "cpu",
+      "after_us": 6283.4905,
+      "b_ratio": 0.476795,
+      "before": "layer",
+      "before_us": 3000.4625,
+      "decision": -1,
+      "hits": 1,
+      "losses": 12,
+      "median_paired_saving_us": -3254.8805,
+      "mode": "eager",
+      "q": 64,
+      "r": 8,
+      "reload_decision": -1,
+      "reload_gain_us": -522.8745,
+      "save_decision": -1,
+      "save_gain_us": -2839.2545,
+      "saved_pct": -109.417398,
+      "saving_us": -3283.028,
+      "wins": 0
+    },
+    {
+      "a_ratio": 1.00934,
+      "after": "pitched",
+      "after_us": 3005.823,
+      "b_ratio": 0.996232,
+      "before": "layer",
+      "before_us": 3000.4625,
+      "decision": 0,
+      "hits": 1,
+      "losses": 3,
+      "median_paired_saving_us": 37.3505,
+      "mode": "eager",
+      "q": 64,
+      "r": 8,
+      "reload_decision": 0,
+      "reload_gain_us": 37.1545,
+      "save_decision": 0,
+      "save_gain_us": 6.62,
+      "saved_pct": -0.178656,
+      "saving_us": -5.3605,
+      "wins": 9
+    },
+    {
+      "a_ratio": 0.960554,
+      "after": "gpu",
+      "after_us": 3139.313,
+      "b_ratio": 0.95577,
+      "before": "layer",
+      "before_us": 3000.4625,
+      "decision": 0,
+      "hits": 1,
+      "losses": 9,
+      "median_paired_saving_us": -127.5945,
+      "mode": "eager",
+      "q": 64,
+      "r": 8,
+      "reload_decision": 0,
+      "reload_gain_us": 26.738,
+      "save_decision": -1,
+      "save_gain_us": -142.8125,
+      "saved_pct": -4.627637,
+      "saving_us": -138.8505,
+      "wins": 3
+    },
+    {
+      "a_ratio": 1.025173,
+      "after": "native",
+      "after_us": 2945.1265,
+      "b_ratio": 1.021376,
+      "before": "layer",
+      "before_us": 3000.4625,
+      "decision": 0,
+      "hits": 1,
+      "losses": 0,
+      "median_paired_saving_us": 59.9865,
+      "mode": "eager",
+      "q": 64,
+      "r": 8,
+      "reload_decision": 0,
+      "reload_gain_us": 32.259,
+      "save_decision": 0,
+      "save_gain_us": 40.2965,
+      "saved_pct": 1.844249,
+      "saving_us": 55.336,
+      "wins": 12
+    },
+    {
+      "a_ratio": 0.474387,
+      "after": "cpu",
+      "after_us": 6235.9355,
+      "b_ratio": 0.488241,
+      "before": "layer",
+      "before_us": 3017.0265,
+      "decision": -1,
+      "hits": 1,
+      "losses": 12,
+      "median_paired_saving_us": -3261.7245,
+      "mode": "graph",
+      "q": 64,
+      "r": 8,
+      "reload_decision": -1,
+      "reload_gain_us": -414.7475,
+      "save_decision": -1,
+      "save_gain_us": -2901.5805,
+      "saved_pct": -106.691439,
+      "saving_us": -3218.909,
+      "wins": 0
+    },
+    {
+      "a_ratio": 0.994492,
+      "after": "pitched",
+      "after_us": 2987.1555,
+      "b_ratio": 1.017408,
+      "before": "layer",
+      "before_us": 3017.0265,
+      "decision": 0,
+      "hits": 1,
+      "losses": 6,
+      "median_paired_saving_us": -1.912,
+      "mode": "graph",
+      "q": 64,
+      "r": 8,
+      "reload_decision": 0,
+      "reload_gain_us": 0.4605,
+      "save_decision": 0,
+      "save_gain_us": -2.925,
+      "saved_pct": 0.990081,
+      "saving_us": 29.871,
+      "wins": 6
+    },
+    {
+      "a_ratio": 0.938516,
+      "after": "gpu",
+      "after_us": 3158.659,
+      "b_ratio": 0.959758,
+      "before": "layer",
+      "before_us": 3017.0265,
+      "decision": -1,
+      "hits": 1,
+      "losses": 11,
+      "median_paired_saving_us": -144.465,
+      "mode": "graph",
+      "q": 64,
+      "r": 8,
+      "reload_decision": 0,
+      "reload_gain_us": -20.5,
+      "save_decision": -1,
+      "save_gain_us": -139.361,
+      "saved_pct": -4.69444,
+      "saving_us": -141.6325,
+      "wins": 1
+    },
+    {
+      "a_ratio": 0.997746,
+      "after": "native",
+      "after_us": 2945.743,
+      "b_ratio": 1.029539,
+      "before": "layer",
+      "before_us": 3017.0265,
+      "decision": 0,
+      "hits": 1,
+      "losses": 6,
+      "median_paired_saving_us": 3.5125,
+      "mode": "graph",
+      "q": 64,
+      "r": 8,
+      "reload_decision": 0,
+      "reload_gain_us": 0.33,
+      "save_decision": 0,
+      "save_gain_us": 37.975,
+      "saved_pct": 2.362707,
+      "saving_us": 71.2835,
+      "wins": 6
+    }
+  ],
+  "vs_layer": {
+    "cpu": {
+      "eager": {
+        "faster": 0,
+        "inconclusive": 0,
+        "slower": 10
+      },
+      "graph": {
+        "faster": 0,
+        "inconclusive": 0,
+        "slower": 10
+      }
+    },
+    "gpu": {
+      "eager": {
+        "faster": 2,
+        "inconclusive": 2,
+        "slower": 6
+      },
+      "graph": {
+        "faster": 0,
+        "inconclusive": 3,
+        "slower": 7
+      }
+    },
+    "native": {
+      "eager": {
+        "faster": 2,
+        "inconclusive": 8,
+        "slower": 0
+      },
+      "graph": {
+        "faster": 2,
+        "inconclusive": 6,
+        "slower": 2
+      }
+    },
+    "pitched": {
+      "eager": {
+        "faster": 1,
+        "inconclusive": 9,
+        "slower": 0
+      },
+      "graph": {
+        "faster": 0,
+        "inconclusive": 9,
+        "slower": 1
+      }
+    }
+  }
+}

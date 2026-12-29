@@ -1,0 +1,9 @@
+.build/
+__pycache__/
+*.pyc
+.tmp/
+.DS_Store
+*.zip
+replays/
+*.py[cod]
+*.temp

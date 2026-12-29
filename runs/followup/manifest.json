@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-28T19:14:20.517147+00:00",
+  "command": [
+    "wsl.exe",
+    "--distribution",
+    "WSL_DISTRO",
+    "--exec",
+    "env",
+    "CUDA_VISIBLE_DEVICES=0",
+    ".build/ablation",
+    "runs/followup"
+  ],
+  "probe": {
+    "timestamp": "2026/12/29 03:14:20.511",
+    "driver_version": "621.01",
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "utilization.gpu": "1",
+    "memory.free": "7645",
+    "pstate": "P0",
+    "clocks.current.sm": "2527",
+    "clocks.current.memory": "14001",
+    "power.draw": "47.09",
+    "temperature.gpu": "39.73",
+    "pcie.link.gen.current": "5",
+    "pcie.link.width.current": "16"
+  },
+  "sources": {
+    "src/kvbench.cu": "142a777f926d37b943ffc1375cfbd72707001bf2f981d8d410ea0aac6ed41a70",
+    "src/ablation.cu": "a81106e0e1701c84770ab482c156fc45ba063943a7d6f53d1892725dff7ca899",
+    "src/gqa.cuh": "96973c115baf46b4f16884403de54b7b67d195412add6533385834ad05858c37",
+    "protocol/FOLLOWUP.md": "5057a81f62732bb6899406fc9b154492aed178118169fc03d78f5fd81e784c4e",
+    "scripts/followup.py": "b95b81a5a458f475c5653afaf8cdbd20bb4851972c3e2a326450d554a7dedf30",
+    "scripts/run.py": "d7ab78a62e5c0fe237bf765f58f1fe7e27b90caf72c4f22ca0dc71754eabbfa9",
+    ".build/ablation": "3272e71a2d73b2e67a79e77e27c851cda125e6439a96a56a04c89ce239b8be16",
+    "build-extra.sh": "158a88266fb52a77217811a63d093c84897ab97e0ae88346d33ca21bcd64fc24"
+  }
+}

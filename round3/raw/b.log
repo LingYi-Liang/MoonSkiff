@@ -1,0 +1,54 @@
+NVIDIA GeForce RTX 5070 Ti 2.14.0+cu130 0.7.2 b
+Q128 FP64 v0 (2097152, 2.0375345433087944e-07, 2.1489146855264976e-07, 0, 5.807462549006382e-05)
+Q128 FP64 v4 (2097152, 6.393966718865052e-07, 1.7307928085961998e-06, 0, 0.0002523804801061825)
+Q128 FP64 v4bf (2097152, 0.0009762463958893353, 0.0016593291842084592, 0, 0.24339610642918955)
+Q128 FP64 flashinfer (2097152, 0.002133031008312636, 0.002601150936615098, 1, 0.4538943143735744)
+sweep 0 R 8 samples 2702 checks 386 s 9.47
+sweep 0 R 3 samples 5404 checks 772 s 17.07
+sweep 0 R 1 samples 8778 checks 1254 s 25.13
+sweep 0 R 6 samples 11480 checks 1640 s 32.95
+sweep 0 R 4 samples 14182 checks 2026 s 40.73
+sweep 0 R 16 samples 16884 checks 2412 s 49.61
+sweep 0 R 12 samples 19586 checks 2798 s 58.22
+sweep 0 R 2 samples 22288 checks 3184 s 65.76
+sweep 1 R 3 samples 24990 checks 3570 s 73.31
+sweep 1 R 6 samples 27692 checks 3956 s 81.2
+sweep 1 R 1 samples 31066 checks 4438 s 89.24
+sweep 1 R 12 samples 33768 checks 4824 s 97.56
+sweep 1 R 8 samples 36470 checks 5210 s 105.82
+sweep 1 R 4 samples 39172 checks 5596 s 113.61
+sweep 1 R 16 samples 41874 checks 5982 s 122.58
+sweep 1 R 2 samples 44576 checks 6368 s 130.08
+sweep 2 R 6 samples 47278 checks 6754 s 138.0
+sweep 2 R 1 samples 50652 checks 7236 s 146.07
+sweep 2 R 8 samples 53354 checks 7622 s 154.49
+sweep 2 R 2 samples 56056 checks 8008 s 162.15
+sweep 2 R 4 samples 58758 checks 8394 s 169.93
+sweep 2 R 12 samples 61460 checks 8780 s 178.32
+sweep 2 R 3 samples 64162 checks 9166 s 186.01
+sweep 2 R 16 samples 66864 checks 9552 s 195.15
+sweep 3 R 8 samples 69566 checks 9938 s 203.33
+sweep 3 R 2 samples 72268 checks 10324 s 210.72
+sweep 3 R 16 samples 74970 checks 10710 s 219.58
+sweep 3 R 1 samples 78344 checks 11192 s 227.78
+sweep 3 R 12 samples 81046 checks 11578 s 236.51
+sweep 3 R 3 samples 83748 checks 11964 s 244.09
+sweep 3 R 4 samples 86450 checks 12350 s 251.82
+sweep 3 R 6 samples 89152 checks 12736 s 259.72
+sweep 4 R 4 samples 91854 checks 13122 s 267.53
+sweep 4 R 16 samples 94556 checks 13508 s 276.59
+sweep 4 R 8 samples 97258 checks 13894 s 284.72
+sweep 4 R 6 samples 99960 checks 14280 s 292.74
+sweep 4 R 12 samples 102662 checks 14666 s 301.26
+sweep 4 R 1 samples 106036 checks 15148 s 309.13
+sweep 4 R 3 samples 108738 checks 15534 s 316.7
+sweep 4 R 2 samples 111440 checks 15920 s 324.41
+sweep 5 R 1 samples 114814 checks 16402 s 332.59
+sweep 5 R 8 samples 117516 checks 16788 s 340.84
+sweep 5 R 3 samples 120218 checks 17174 s 348.53
+sweep 5 R 6 samples 122920 checks 17560 s 356.46
+sweep 5 R 12 samples 125622 checks 17946 s 364.83
+sweep 5 R 4 samples 128324 checks 18332 s 372.56
+sweep 5 R 16 samples 131026 checks 18718 s 381.31
+sweep 5 R 2 samples 133728 checks 19104 s 388.8
+PASS b 133728 19104

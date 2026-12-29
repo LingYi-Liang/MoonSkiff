@@ -1,0 +1,3 @@
+{
+  "gpu":"NVIDIA GeForce RTX 5070 Ti", "cc":"12.0", "sm":70, "copy_engines":1, "total_bytes":17066360832, "l2_bytes":50331648, "runtime":13000, "driver_api":13050, "epoch_start_ms":1798484965948, "pinned_bytes":536870912, "device_buffer_bytes":96993280
+}

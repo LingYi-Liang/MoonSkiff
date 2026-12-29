@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-28T20:38:45.503186+00:00",
+  "rule": "Minimum A median of sweep medians, lower F breaks ties. Compare to always F1 on B.",
+  "a_sha": "a4d437e0595dab4df282967dcdf455670476943674e69c8ee57f83ea38097ed2",
+  "choice_sha": "cac50955e92d4690775a2bd9307cd84a09ff206e6a469944075b1c67952513ac",
+  "script_sha": "1f2d2f0064a704b2634d47009e8e9d95e6071a44ddab475e9afe74b4ca285229"
+}

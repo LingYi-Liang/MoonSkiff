@@ -1,0 +1,13 @@
+# Windows-hosted records must preserve line endings across checkouts.
+*.csv -text
+*.json -text
+*.log -text
+**/log.txt -text
+*.svg -text
+*.py text eol=lf
+*.cu text eol=lf
+*.cuh text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+
+results/phase.txt -text

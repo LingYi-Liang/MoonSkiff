@@ -1,0 +1,8 @@
+Reference FP64 3072 3.78963e-07
+sweep 0 trials 168 checks 168
+sweep 1 trials 336 checks 336
+sweep 2 trials 504 checks 504
+sweep 3 trials 672 checks 672
+sweep 4 trials 840 checks 840
+sweep 5 trials 1008 checks 1008
+PASS 1008 1008

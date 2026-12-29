@@ -1,0 +1,52 @@
+# MoonSkiff · 月舟
+
+Reproducible experiments on how KV cache layout, transfer APIs and attention kernels interact across memory tiers.
+
+**Does the KV layout win once both sides batch their copies?** Four reproducible studies on one RTX 5070 Ti. The workload uses a 64 MiB prefix, pinned host memory and grouped-query attention. [最新中文结论](round4/README.md) · [Fixed-layout study](round3/README.md) · [Reproduction](REPRODUCE.md)
+
+## Write, evict, reload, attend
+
+With 16 disjoint host runs per layer, interleaving pairs of layers when writing the cache reduced full cycle latency by 9.69% in Eager and 7.26% in Graph with the custom V4 consumer. That experiment issued one CUDA copy per run. At the original 8-run focus point, neither reduction cleared the decision rule.
+
+We challenged the high-fragmentation result with new page orders, FlashInfer FA2, and CUDA 13 batched copies. At 16 runs, **retaining layer-major storage and just batching the copies saved 16.70–19.21%** across the two consumers and two execution modes. With both layouts using batches, the paired layout had zero clear wins across 16 combinations. The study does not establish equivalence between layouts.
+
+In a separate V4 Eager test with changing addresses, building the actual copy list on the clock, batching both directions reduced full-cycle latency from **3.324 ms to 2.741 ms** at 16 runs. At 1 and 2 runs the evidence was inconclusive. The page assignment itself was supplied. These are synthetic prefix operations on one device. No model-level speedup is claimed.
+
+[Lifecycle protocol](round4/PROTOCOL.md) · [Batch comparison](round4/challenge/results/comparisons.csv) · [Changing addresses](round4/dynamic/results/comparisons.csv)
+
+## What changed when we controlled the layout?
+
+With a fixed physical layout and the same copy calls, vary only which producer event an attention layer waits for. Compare release every 1, 2, 4 or 8 layers over two execution modes, eight fragmentation levels and twelve query counts. Each of the following comparisons covers 192 settings.
+
+| Consumer change | Nominal best gate changed | Both winners met the stability rule |
+|---|---:|---:|
+| Custom V0 → V4, FP32 output | 24 | 0 |
+| Custom V4-BF → FlashInfer FA2, BF16 output | 24 | 0 |
+
+- **Starting early matters.** Layer-by-layer release beat waiting for all eight layers in 763 of 768 two-way comparisons. None of the delayed options reliably beat layer-by-layer release. The four-way test returned a clear winner in 172 settings, all layer-by-layer. The other settings were inconclusive.
+- **Kernel speedup is a poor proxy for joint latency here.** With CUDA Graphs, FlashInfer delivered a geometric mean 1.262× compute-only speedup over V4-BF (CUDA events, 12 shapes). With H2D included at layer-by-layer release the ratio was 1.007× (synchronized wall time, 96 shapes). Just one of those joint comparisons met the rule.
+- **Changing the number of copy calls can still help.** At a previously observed crossover, a post hoc test kept the two-layer layout and gate fixed. Combining adjacent copies from 64 × 1 MiB to 32 × 2 MiB cut V4 joint latency by 2.97% in Eager and 7.49% in Graph. V0 did not clear the same test. This is a result for one shape.
+
+A clear win requires a pooled slower/faster ratio ≥ 1.03, consistent direction across both processes and at least 10 wins in 12 paired sweeps. Each sweep uses the median of seven measured trials after two warmups. A clear four-way winner must beat each alternative. These are repeatability checks. The grid shares hardware, sessions and page geometries.
+
+## Inspect or reproduce
+
+```sh
+python3 -B -X utf8 verify.py
+```
+
+Python 3.12 standard library only for offline verification. The raw timings, numerical records, CUDA kernels and analysis code are included. [GPU commands and environment](REPRODUCE.md) · [Export provenance](EXPORT.json)
+
+| Study | Question | Inputs and results |
+|---|---|---|
+| 1 | How do prepacking and readiness together affect performance? | [Protocol](protocol/ROUND1.md) · [Summary](SUMMARY.md) · [中文](ROUND1.zh-CN.md) · [Raw](runs/) |
+| 2 | Does improving the CUDA consumer change the preferred packing? | [Five kernels](round2/README.md) · [Protocol](round2/PROTOCOL.md) · [Results](round2/results/) |
+| 3 | Which effects survive constant layout, byte count and copy sequence? | [Protocol](round3/PROTOCOL.md) · [Paged FA2](round3/bench.py) · [Gates](round3/results/gates.csv) · [Kernel timings](round3/results/compute.csv) · [Raw](round3/raw/) |
+| 3, controls | How much do the old submission order, packing and request sizes matter? | [Native schedule](round3/BRIDGE.md) · [Equal halves](round3/SPLIT.md) · [Paired contrasts](round3/results/split.csv) · [Selection replay](round3/results/transfer.csv) |
+| 4 | Does the gain survive writer cost and a stronger transfer API? | [CUDA writer](round4/cycle.cu) · [Six paths](round4/challenge/PROTOCOL.md) · [Dynamic replay](round4/dynamic/PROTOCOL.md) · [Results](round4/results/) |
+
+## Scope
+
+The workload has eight independent ordered layers, 2,048 prefix tokens per layer, 16 query heads, eight KV heads and head dimension 128. Q counts query rows. All prefix pages participate. Inputs are BF16. Rounds 1–3 exclude packing. Round 4 includes layout formation and eviction, starting from device-resident projections. Graph construction, FlashInfer planning, memory allocation and page selection are outside the timer. Eager includes wrapper overhead. The synthetic inputs contain no external weights or user traces. The desktop GPU was shared and clocks were unlocked.
+
+For BF16, an initial 0.002 absolute-only criterion failed on one FlashInfer output at Q=128. The formal runs used the same mixed bound for both BF16 consumers plus relative L2 < 0.005. [Archived errors](round3/results/summary.json) include the original failures. No full-model latency, throughput, cross-hardware speedup or Ascend result has been measured.

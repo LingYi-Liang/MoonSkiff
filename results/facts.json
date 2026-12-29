@@ -1,0 +1,73 @@
+{
+  "calibration_measured_intervals_s": {
+    "graph_copy": 0.58408,
+    "eager_copy": 0.5883,
+    "graph_calc": 1.09653,
+    "eager_calc": 1.1285,
+    "eager_pipe": 7.60782,
+    "graph_pipe": 7.47044
+  },
+  "eager": {
+    "copy8_faster_than_1_run_counts": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "g1_faster_g8_cells": 88,
+    "disagree_across_processes": 17,
+    "high_q_g1_best": 32,
+    "high_q_g1_decisive": 25,
+    "r16_q32": {
+      "copy8_time_saved_vs1_pct": 11.20307,
+      "pipe1_time_saved_vs8_pct": "29.77517",
+      "copy8_wins_vs1": 12,
+      "pipe1_wins_vs8": 12,
+      "pipe1_wins_vs2": 6
+    },
+    "largest_sampled_g1_early_saving_q": {
+      "1": 32,
+      "8": 32,
+      "16": 32
+    }
+  },
+  "graph": {
+    "copy8_faster_than_1_run_counts": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "g1_faster_g8_cells": 88,
+    "disagree_across_processes": 11,
+    "high_q_g1_best": 32,
+    "high_q_g1_decisive": 31,
+    "r16_q32": {
+      "copy8_time_saved_vs1_pct": 11.21175,
+      "pipe1_time_saved_vs8_pct": "28.9401",
+      "copy8_wins_vs1": 12,
+      "pipe1_wins_vs8": 12,
+      "pipe1_wins_vs2": 8
+    },
+    "largest_sampled_g1_early_saving_q": {
+      "1": 32,
+      "8": 32,
+      "16": 32
+    }
+  },
+  "supplemental_merge_r16_min_max_pct": [
+    4.52243,
+    6.80037
+  ],
+  "gpu_probes": 392,
+  "max_system_gpu_temp": 74.55,
+  "min_system_free_MiB": 6731.0
+}

@@ -1,0 +1,18 @@
+GPU NVIDIA GeForce RTX 5070 Ti SM120 CUDA 13000
+sweep 0 runs 1 samples 840 checks 56 s 3.71313 freeMiB 14915
+sweep 0 runs 16 samples 1288 checks 112 s 5.68065 freeMiB 14915
+sweep 0 runs 8 samples 1736 checks 168 s 7.73098 freeMiB 14915
+sweep 0 runs 4 samples 2184 checks 224 s 9.68494 freeMiB 14915
+sweep 1 runs 16 samples 2632 checks 280 s 11.6753 freeMiB 14915
+sweep 1 runs 1 samples 3472 checks 336 s 14.3745 freeMiB 14915
+sweep 1 runs 4 samples 3920 checks 392 s 16.2564 freeMiB 14915
+sweep 1 runs 8 samples 4368 checks 448 s 18.1423 freeMiB 14915
+sweep 2 runs 16 samples 4816 checks 504 s 20.0478 freeMiB 14915
+sweep 2 runs 1 samples 5656 checks 560 s 22.7589 freeMiB 14915
+sweep 2 runs 8 samples 6104 checks 616 s 24.6618 freeMiB 14915
+sweep 2 runs 4 samples 6552 checks 672 s 26.5425 freeMiB 14915
+sweep 3 runs 4 samples 7000 checks 728 s 28.3848 freeMiB 14915
+sweep 3 runs 8 samples 7448 checks 784 s 30.2499 freeMiB 14915
+sweep 3 runs 1 samples 8288 checks 840 s 32.9839 freeMiB 14915
+sweep 3 runs 16 samples 8736 checks 896 s 34.9283 freeMiB 14915
+OK 8736 measurements 896 validations

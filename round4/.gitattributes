@@ -1,0 +1,11 @@
+raw/** -text
+results/** -text
+challenge/raw/** -text
+challenge/results/** -text
+dynamic/raw/** -text
+dynamic/results/** -text
+*.py text eol=lf
+*.cu text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+SHA256SUMS text eol=lf

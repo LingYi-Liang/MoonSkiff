@@ -1,0 +1,15 @@
+mode,v_from,v_to,nominal,strict,strict_faster,pair_faster_cells,fast
+eager,0,1,13,0,0,0,80
+eager,0,2,15,0,0,0,80
+eager,0,3,31,2,2,6,80
+eager,0,4,43,1,1,11,80
+eager,1,2,16,0,0,0,72
+eager,2,3,29,0,0,0,64
+eager,3,4,26,0,0,0,32
+graph,0,1,14,0,0,0,80
+graph,0,2,13,0,0,0,80
+graph,0,3,26,1,1,2,80
+graph,0,4,22,0,0,4,80
+graph,1,2,12,0,0,0,72
+graph,2,3,19,0,0,1,64
+graph,3,4,17,0,0,1,40

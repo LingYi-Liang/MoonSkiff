@@ -1,0 +1,26 @@
+NVIDIA GeForce RTX 5070 Ti seed 61417
+sweep 0 R 8 records 350 checks 50 seconds 7.79308
+sweep 0 R 4 records 420 checks 60 seconds 8.90999
+sweep 0 R 1 records 560 checks 80 seconds 12.3259
+sweep 0 R 16 records 700 checks 100 seconds 15.9403
+sweep 1 R 16 records 840 checks 120 seconds 19.6316
+sweep 1 R 8 records 1190 checks 170 seconds 26.4238
+sweep 1 R 1 records 1330 checks 190 seconds 29.9427
+sweep 1 R 4 records 1400 checks 200 seconds 31.0346
+sweep 2 R 8 records 1750 checks 250 seconds 37.9159
+sweep 2 R 16 records 1890 checks 270 seconds 41.6573
+sweep 2 R 1 records 2030 checks 290 seconds 45.2285
+sweep 2 R 4 records 2100 checks 300 seconds 46.3049
+sweep 3 R 1 records 2240 checks 320 seconds 49.9412
+sweep 3 R 8 records 2590 checks 370 seconds 56.7871
+sweep 3 R 4 records 2660 checks 380 seconds 57.9691
+sweep 3 R 16 records 2800 checks 400 seconds 61.65
+sweep 4 R 4 records 2870 checks 410 seconds 62.7591
+sweep 4 R 8 records 3220 checks 460 seconds 69.4761
+sweep 4 R 1 records 3360 checks 480 seconds 72.9403
+sweep 4 R 16 records 3500 checks 500 seconds 76.6574
+sweep 5 R 16 records 3640 checks 520 seconds 80.3697
+sweep 5 R 1 records 3780 checks 540 seconds 83.9509
+sweep 5 R 8 records 4130 checks 590 seconds 90.8243
+sweep 5 R 4 records 4200 checks 600 seconds 91.9176
+PASS 4200 600

@@ -1,0 +1,18 @@
+GPU NVIDIA GeForce RTX 5070 Ti; CC 12.0
+sweep 0 runs 1 samples 540 s 2.45726
+sweep 0 runs 16 samples 1080 s 4.30705
+sweep 1 runs 1 samples 1620 s 5.93415
+sweep 1 runs 16 samples 2160 s 7.68179
+sweep 2 runs 16 samples 2700 s 9.48666
+sweep 2 runs 1 samples 3240 s 11.1408
+sweep 3 runs 16 samples 3780 s 12.9923
+sweep 3 runs 1 samples 4320 s 14.6791
+sweep 4 runs 16 samples 4860 s 16.4711
+sweep 4 runs 1 samples 5400 s 18.103
+sweep 5 runs 1 samples 5940 s 19.75
+sweep 5 runs 16 samples 6480 s 21.7068
+sweep 6 runs 1 samples 7020 s 23.3725
+sweep 6 runs 16 samples 7560 s 25.1008
+sweep 7 runs 1 samples 8100 s 26.6637
+sweep 7 runs 16 samples 8640 s 28.4721
+OK 8640 measurements 960 validations

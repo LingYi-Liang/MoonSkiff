@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV 回载相图 · RTX 5070 Ti</title>
+<style>
+:root{font:16px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:#f2f5f3;color:#142b35;--muted:#526975;--accent:#0f7064;--rule:#dce5e3}
+*{box-sizing:border-box}body{margin:0;border-top:5px solid var(--accent)}
+main{max-width:1240px;margin:0 auto;padding:34px 28px 60px}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(29px,4vw,45px);line-height:1.28;letter-spacing:-.035em}h2{font-size:22px;line-height:1.45}h3{font-size:16px}
+header{padding-bottom:8px}p{font-size:15px;color:var(--muted)}
+button,select{font:inherit;cursor:pointer;border:1px solid #d2e0dd;border-radius:8px;padding:7px 13px;background:#fff;color:#143a3c;font-size:14px}
+button:focus-visible,select:focus-visible{outline:3px solid #ed9e3f;outline-offset:2px}
+button:hover{filter:brightness(.94)}button[aria-pressed=true]{background:#153641;border-color:#153641;color:white}
+nav,.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:12px 0 17px}.actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+a{color:#075e5b;text-decoration-thickness:1px;text-underline-offset:3px}small,.note{color:var(--muted);font-size:13px;line-height:1.7}
+.kicker{font:700 13px Consolas,monospace;letter-spacing:.105em;color:var(--accent);padding:0 0 12px}
+.panel{background:white;border:1px solid var(--rule);border-radius:16px;padding:24px;min-width:0}
+.duo{display:grid;grid-template-columns:1.03fr 1fr;gap:16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#36535e;color:white;padding:0;overflow:hidden;border-radius:13px}
+.tile{padding:17px 22px;background:#11313c}
+.tile span{display:block;font-size:13px;color:#c3dbdc}.tile strong{display:block;font-size:26px;line-height:1.5;font-weight:650;font-variant-numeric:tabular-nums}
+.matrix{display:grid;grid-template-columns:32px repeat(8,minmax(0,1fr));gap:5px;align-items:center;text-align:center;font-variant-numeric:tabular-nums}
+.matrix b{color:#475c66;font-size:14px}
+.matrix button{display:block;height:32px;line-height:1;font-weight:700;font-size:16px;padding:4px 1px;border-radius:6px;position:relative;border:none}
+.matrix button[data-soft="1"]::after{content:"";position:absolute;width:4px;height:4px;right:5px;top:5px;border-radius:50%;background:currentColor}
+.matrix button[data-current=true]{outline:2px solid #0a212d;outline-offset:1px;z-index:1}
+.legend{display:flex;flex-wrap:wrap;gap:13px;font-size:13px;color:var(--muted);margin:16px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:3px;vertical-align:middle}
+.pill{color:#06665a;background:#e2f5ef;border-radius:24px;padding:5px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.soft{background:#fff0da;color:#824409}
+.readout{padding:14px 16px;border-radius:10px;background:#f1f6f5;margin:14px 0}
+.readout p{font-size:14px;margin:3px 0}.readout b{color:#143c40}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:9px 5px;text-align:right;border-bottom:1px solid #e6eceb;white-space:nowrap}
+th{font-weight:500;color:var(--muted);font-size:13px}
+td:first-child,th:first-child{text-align:left}td strong{font-size:16px}td i{display:block;height:4px;border-radius:7px;margin:4px 0 0 auto}
+.wide{overflow-x:auto}.selected{color:#12645c;background:#f2f8f6}
+#ranks{margin-bottom:8px}.qbar{border-top:1px solid #e6eceb;margin:15px 0;padding-top:14px}
+.srow{display:grid;grid-template-columns:34px repeat(12,1fr);align-items:end;gap:3px;height:28px;margin-top:4px}
+.srow i{border-radius:3px 3px 0 0}.srow b{font-size:12px;color:var(--muted)}
+.srow i:nth-child(8){margin-left:5px}
+h3.tit{margin-top:16px}
+.extra{margin-top:16px}
+summary{font-weight:600;cursor:pointer}details p{margin-top:12px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:16px 0}
+.three b{font-weight:700;color:var(--accent)}
+.kvkey{font-size:12px;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+#curve{width:100%;height:auto;display:block;max-height:280px}
+#chartdesc{margin-bottom:6px}#follow{font-variant-numeric:tabular-nums}
+footer{margin-top:24px;font-size:13px;color:var(--muted)}
+@media(max-width:940px){main{padding:24px 15px 48px}.duo,.three{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}.panel{padding:19px}.tile{padding:14px 18px}.tile strong{font-size:23px}}
+@media(max-width:440px){.matrix{gap:4px;grid-template-columns:25px repeat(8,minmax(0,1fr))}.matrix button{font-size:14px}.panel{padding:14px}td,th{padding:7px 4px}.tile strong{font-size:20px}}
+@media print{nav,.actions{display:none}.duo{grid-template-columns:1fr 1fr}body{print-color-adjust:exact}section{break-inside:avoid}}
+</style></head>
+<body>
+<main>
+<header><div class="kicker">KV MOVEMENT LAB  /  01   ·   RTX 5070 Ti   /   CUDA 13.0   /   WSL2</div>
+<h1>搬完最快，能否也最早算完？</h1>
+<p>每次从锁页主存回载 64 MiB。8 层 BF16 分组查询注意力共享同一组实验条件，每层读取 2048 个历史 token。查询行数改变计算量，源端连续段数改变碎片程度。</p>
+</header>
+<div id="tiles" class="tiles"></div>
+<nav><div class="actions"><button id="eager">Eager 直接提交</button><button id="graph">CUDA Graph 重放</button></div>
+<div class="actions"><button data-r="16" data-q="32">搬运排名反转</button><button data-r="16" data-q="24">两层分组边界</button><button data-r="16" data-q="1">低计算量</button></div></nav>
+<div class="duo">
+<section class="panel">
+<div class="hrow"><h2>回载与计算相图</h2><span class="pill" id="tot"></span></div>
+<p class="note">纵轴为每层查询行数 Q，横轴为每组源端连续段数 R。点击格子看明细。</p>
+<div class="matrix" id="matrix"></div><div class="legend" id="legend"></div>
+<small>数字为中位耗时最低的组宽。浅色带点表示领先幅度、跨进程一致性或配对胜率未达到三个判据。只展示实测点。</small>
+</section>
+<section class="panel" id="detail" aria-live="polite"></section>
+</div>
+<div class="three">
+<section class="panel"><b>01　固定有效字节</b><h3>测量的究竟是什么？</h3><p id="bytes"></p></section>
+<section class="panel"><b>02　保持物理布局</b><h3>什么时候允许开算？</h3><p id="wait"></p><button data-r="16" data-q="32">切换到对照点</button></section>
+<section class="panel"><b>03　锁定两层一组</b><h3>合并相邻复制有用吗？</h3><p id="follow"></p><button data-r="16" data-q="12">切换到补充测量</button></section>
+</div>
+<div class="duo">
+<section class="panel">
+<h2>提前放行的相对收益</h2>
+<p id="chartdesc">相对等全部到齐再算，固定逐层物理布局。横轴按离散档位排列。</p>
+<svg id="curve" viewBox="0 0 520 254" role="img" aria-label="逐层放行在各查询档的实际耗时降幅"></svg>
+<div class="legend" id="curvekey"></div>
+<small>提前放行和延迟放行采用同一布局及同样的复制操作，改变计算依赖和事件数量。每点为 8 轮中位数的中位数。零点之上表示提前放行更快。</small>
+</section>
+<section class="panel">
+<h2>预测要付出多少选错代价？</h2>
+<p class="note">每种提交模式 28 个校准点和 68 个留出点。相对损失 = 所选方案耗时 / 同格最低耗时 − 1，越小越好。</p>
+<div class="wide" id="models"></div><p id="budget" class="note"></p>
+</section></div>
+<details class="panel extra"><summary>实验边界、正确性与判定规则</summary>
+<p>从首个 CUDA 事件入队前到终止事件同步返回。每种执行模式下，每个测点每种策略有 2 个进程 × 6 轮 × 7 次测量。每轮随机交错候选顺序，取轮内中位数，再合并 12 个轮中位数。深色要求两个进程和合并结果的首选相同，次优比最佳至少慢 3%，且相对每个对手至少赢 10/12 轮。这是工程判据，不能当成置信区间。显示的毫秒值经四舍五入。</p>
+<p>每个候选都用已排好布局的锁页 Host 缓冲。主图同步改变物理页面组织和放行组宽，不含 Host 预打包、图构建、模型权重、输出采样或服务调度。Q 为共享前缀的独立查询行，每层只计算已缓存前缀的注意力项。各层按序执行，查询预先生成。这里的低延迟不能直接换算成模型 TTFT 或服务吞吐。</p>
+<p id="qa"></p>
+<p>校准的流水线模型根据纯传输 X、纯计算 Y 估计 max(X,Y) + min(X,Y) × G / 8。查表使用完整回载与计算计时。两者未使用相同数量的校准条件。最优方案会受额外显存、页重排和数据准备时间影响。此页面未外推至其他 GPU 或 NPU。</p>
+</details>
+<footer>离线仪表盘 · 无网络请求 · <a href="phase.png">静态相图</a>　<a href="contrast.png">反转对照</a>　<a href="overlap.png">提前放行</a>　<a href="map.csv">逐点数据</a>　<a href="regret.csv">预测结果</a>　<a href="../README.md">方法与复跑</a></footer>
+</main>
+<script>
+"use strict";
+const data=__TABLES__;
+const $=id=>document.getElementById(id),ms=t=>(Number(t)/1000).toFixed(3),pc=n=>Number(n).toFixed(2)+'%',G=[1,2,4,8];
+const clr={1:'#14675e',2:'#3265ac',4:'#a44c13',8:'#804495'}, tint={1:'#d7ebe6',2:'#dce8f9',4:'#fae4d3',8:'#efdef3'};
+const R=[1,2,3,4,6,8,12,16],Q=[96,64,48,32,24,16,12,8,6,4,2,1];
+let mode='eager',r=16,q=32;
+const flag=x=>x.decisive==='1',num=x=>Number(x);
+const summary=data.meta;
+const stable=data.map.filter(flag);
+$('tiles').innerHTML=[['实测格子',data.map.length],['判据达标',stable.length],['逐层胜出',stable.filter(z=>z.best==='1').length],['两层胜出',stable.filter(z=>z.best==='2').length]].map(([k,v])=>'<div class="tile"><span>'+k+' · 双模式</span><strong>'+v+'</strong></div>').join('');
+$('legend').innerHTML=G.map(g=>'<span><i style="background:'+clr[g]+'"></i>G='+g+'</span>').join('')+'<span>• 浅色保留判断</span>';
+$('qa').textContent='每个候选在计时前验证输出逐位一致，按布局核对完整 KV 字节。独立 CPU FP64 参考覆盖 '+summary.reference.elements.toLocaleString('en-US')+' 个 CUDA 输出，最大绝对误差 '+summary.reference.max_abs.toExponential(3)+'。原始输入为确定性合成值。';
+function draw(){
+ const all=data.map.filter(z=>z.mode===mode);
+ $('tot').textContent=all.filter(flag).length+' / 96 格达标';
+ for(let k of ['eager','graph'])$(k).setAttribute('aria-pressed',String(mode===k));
+ let h='<b>Q/R</b>'+R.map(i=>'<b>'+i+'</b>').join('');
+ for(let j of Q){
+   h+='<b>'+j+'</b>';
+   for(let i of R){
+     const z=all.find(x=>x.runs==i&&x.queries==j),g=z.best,s='Q='+j+' R='+i+' · G='+g+' · '+ms(z['g'+g+'_us'])+' ms · '+(flag(z)?'达标':'未决');
+     h+='<button data-r="'+i+'" data-q="'+j+'" data-soft="'+(+!flag(z))+'" data-current="'+(i==r&&j==q)+'" style="background:'+(flag(z)?clr[g]:tint[g])+';color:'+(flag(z)?'white':clr[g])+'" title="'+s+'" aria-label="'+s+'">'+g+'</button>';
+   }
+ }
+ $('matrix').innerHTML=h;
+ const pick=x=>x.mode===mode&&x.queries==q&&x.runs==r;
+ const z=data.map.find(pick);
+ function bar(g,n,big){return '<td>'+ms(n)+'<i style="background:'+clr[g]+';width:'+100*n/big+'%"></i></td>'}
+ const lim=Math.max(...G.flatMap(g=>[z['g'+g+'_us'],z['copy'+g+'_us'],z['calc'+g+'_us']]));
+ const tbl=G.map(g=>'<tr class="'+(g==z.best?'selected':'')+'"><td><strong>G'+g+'</strong></td><td>'+8*r/g+'</td>'+['copy','calc','g'].map(id=>bar(g,z[id+g+'_us'],lim)).join('')+'</tr>').join('');
+ const sw=data.sweeps.filter(pick),ps=Array.from({length:12},(_,i)=>'sweep_'+(i+1)+'_us');
+ const ceiling=Math.max(...sw.flatMap(v=>ps.map(n=>num(v[n]))));
+ const bars=sw.map(v=>'<div class="srow"><b>G'+v.group+'</b>'+ps.map((n,i)=>'<i title="'+(i<6?'A':'B')+' 轮 '+(i%6+1)+' · '+ms(v[n])+' ms" style="height:'+num(v[n])/ceiling*26+'px;background:'+clr[v.group]+'"></i>').join('')+'</div>').join('');
+ $('detail').innerHTML='<div class="hrow"><h2>R = '+r+'　Q = '+q+'</h2><span class="pill '+(flag(z)?'':'soft')+'">'+(flag(z)?'G'+z.best+' 稳定胜出':'G'+z.best+' 名义最快 · 未决')+'</span></div>'+
+ '<div class="wide"><table><thead><tr><th>组宽</th><th>复制数</th><th>纯传输</th><th>纯计算</th><th>回载并算</th></tr></thead><tbody>'+tbl+'</tbody></table></div>'+
+ '<small>单位 ms。各栏独立测量。复制数指 CUDA 调用或图中的复制节点，不代表实际 DMA 任务数。</small>'+
+ '<div class="readout"><p>第一进程 <b>G'+z.a_best+'</b>　第二进程 <b>G'+z.b_best+'</b>　次优比最快慢 <b>'+pc(z.margin_pct)+'</b></p>'+
+ '<p>最快组对各对手的最低胜轮数 <b>'+z.wins_min+' / 12</b></p><p>'+(z.split==='cal'?'校准形状':'留出形状')+'　公式 <b>G'+z.model_choice+'</b>　查表 <b>G'+z.lookup_choice+'</b>　公式损失 <b>'+pc(z.model_regret_pct)+'</b></p></div>'+
+ '<h3>每轮中位耗时 <small>前 6 列 A / 后 6 列 B</small></h3>'+bars+'<small>同一零点与比例，悬停查看每轮耗时。</small>';
+ $('bytes').textContent='每层 16 页，每页 K 与 V 共 512 KiB。R='+r+' 时，逐层提交 '+(8*r)+' 次，整块提交 '+r+' 次。每次测量都搬 64 MiB。整块相较逐层的纯回载时间变化为 '+((z.copy8_us/z.copy1_us-1)*100).toFixed(1)+'%。';
+ const b=data.barrier.find(x=>pick(x)&&x.group==='1');
+ $('wait').textContent=b?'固定 G1，全部搬完才算为 '+ms(b.delayed_us)+' ms，逐层放行为 '+ms(b.early_us)+' ms。后者耗时减少 '+pc(b.saved_pct)+'，8 轮中赢 '+b.wins+' 轮。':'当前点未做对照。已测 R=1、8、16 和 Q=1、8、32、64、96 的组合。';
+ const t=data.followup.find(pick);
+ $('follow').textContent=t?'固定 G2，复制从 '+(r*8)+' 次减少到 '+r*4+' 次。'+ms(t.pair_split_wall_us)+' → '+ms(t.pair_wall_us)+' ms，耗时变化 '+pc(-t.merge_save_pct)+'。这是事后补测，不参与主图。':'当前点未做补测。已测 R=1、16 和 Q=1、8、12、24、32 的组合。';
+ const names={g1:'固定逐层',g2:'固定 2 层',g4:'固定 4 层',g8:'固定整块',threshold:'R/Q 阈值',nearest:'最近邻',lookup:'双线性查表',pipeline:'流水线公式'};
+ const scores=data.regret.filter(x=>x.mode===mode&&x.session==='pooled'&&x.method!=='fixed').sort((x,y)=>x.mean_pct-y.mean_pct);
+ $('models').innerHTML='<table><thead><tr><th>决策方法</th><th>平均损失</th><th>P95</th><th>损失 ≤ 5%</th></tr></thead><tbody>'+scores.map((x,i)=>'<tr class="'+(i===0?'selected':'')+'"><td>'+names[x.method]+'</td><td>'+pc(x.mean_pct)+'</td><td>'+pc(x.p95_pct)+'</td><td>'+x.within5+' / '+x.n+'</td></tr>').join('')+'</tbody></table>';
+ let v=data.sensitivity.filter(t=>t.mode===mode).map(t=>num(t.mean_pct));
+ $('budget').textContent='完整查表用 28 个联合测点；公式用 4 个纯传输和 7 个纯计算测点。事后对照将查表压缩为 9 个联合测点。10 种选点的平均损失范围为 '+pc(Math.min(...v))+' 至 '+pc(Math.max(...v))+'。';
+ let xy=[1,8,32,64,96],f='<rect x="0" y="0" width="520" height="254" fill="white"/>',leg='';
+ const X=i=>59+i*107,Y=v=>220-4.8*v;
+ for(let m of [0,10,20,30,40])f+='<line x1="49" x2="502" y1="'+Y(m)+'" y2="'+Y(m)+'" stroke="#dce5e3"/><text x="39" y="'+(Y(m)+4)+'" font-size="12" text-anchor="end" fill="#546971">'+m+'%</text>';
+ xy.forEach((q,i)=>{f+='<text x="'+X(i)+'" y="244" font-size="13" text-anchor="middle" fill="#47616a">'+q+'</text>'});
+ for(let [r0,col] of [[1,clr[1]],[8,clr[2]],[16,clr[4]]]){
+   const v=xy.map(q0=>num(data.barrier.find(z=>z.mode===mode&&z.group==='1'&&z.runs==r0&&z.queries==q0).saved_pct));
+   f+='<polyline fill="none" stroke="'+col+'" stroke-width="2.6" points="'+v.map((u,i)=>[X(i),Y(u)].join(',')).join(' ')+'"/>';
+   v.forEach((u,i)=>{f+='<circle cx="'+X(i)+'" cy="'+Y(u)+'" r="4" stroke="white" fill="'+col+'"><title>R='+r0+' Q='+xy[i]+' '+pc(u)+'</title></circle>'});
+   leg+='<span><i style="background:'+col+'"></i>R='+r0+'</span>';
+ }
+ $('curve').innerHTML=f;$('curvekey').innerHTML=leg;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='eager'||b.id==='graph')mode=b.id;
+ if(b.dataset.r){r=+b.dataset.r;q=+b.dataset.q}
+ draw();
+});
+draw();
+</script></body></html>

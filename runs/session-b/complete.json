@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-28T19:11:41.663150+00:00",
+  "files": {
+    "checks.csv": "c4dcb5078aab62b68e87eb6ef2419bf102b750606642d59033d4b6dba4fc7cbe",
+    "device.json": "25869e53efd4f4c6067e7699329f5c4952db46899abca146845480fced82c40c",
+    "geometry.csv": "572755c33f6826439a7adfec7e25bac2741b10ef3a72ec918ae3b22b8a3ce473",
+    "host-gpu.csv": "a874b6f0e5f64a73fd1d781e4c4b7c5e40fdfabe190b0e245a71f63b2e7b0cc1",
+    "manifest.json": "f1a925f65c6b6f873a015c28ae032d6a4ca5f888ee5bdd2c1cee0c9a78803788",
+    "run.log": "23a1c1960b5be3fcb2763291ce2852dab0c3b83cf93288ce5c12edd51a2c231e",
+    "timing.csv": "18b845b3463bef380d37844c259a33ae062b60ed782c33cfe4b8ece1299dda23"
+  }
+}

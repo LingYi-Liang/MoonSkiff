@@ -1,0 +1,7 @@
+* text=auto eol=lf
+# Measured files are byte-addressed by recorded hashes, including CRLF CSVs.
+runs/** -text
+results/** -text
+*.png binary
+*.gz binary
+*.pdf binary

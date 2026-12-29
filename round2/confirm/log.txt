@@ -1,0 +1,26 @@
+NVIDIA GeForce RTX 5070 Ti cc 12.0 runtime 13000 driver 13050
+sweep=0 R=16 samples=1960 checks=280 s=7.88133
+sweep=0 R=8 samples=3920 checks=560 s=14.6327
+sweep=0 R=12 samples=5880 checks=840 s=21.3881
+sweep=1 R=8 samples=7840 checks=1120 s=28.1019
+sweep=1 R=16 samples=9800 checks=1400 s=35.125
+sweep=1 R=12 samples=11760 checks=1680 s=42.2351
+sweep=2 R=12 samples=13720 checks=1960 s=49.0456
+sweep=2 R=16 samples=15680 checks=2240 s=56.0896
+sweep=2 R=8 samples=17640 checks=2520 s=62.7379
+sweep=3 R=12 samples=19600 checks=2800 s=69.5056
+sweep=3 R=16 samples=21560 checks=3080 s=76.4738
+sweep=3 R=8 samples=23520 checks=3360 s=83.1941
+sweep=4 R=8 samples=25480 checks=3640 s=89.9416
+sweep=4 R=16 samples=27440 checks=3920 s=96.842
+sweep=4 R=12 samples=29400 checks=4200 s=103.61
+sweep=5 R=12 samples=31360 checks=4480 s=110.446
+sweep=5 R=8 samples=33320 checks=4760 s=117.194
+sweep=5 R=16 samples=35280 checks=5040 s=124.114
+sweep=6 R=12 samples=37240 checks=5320 s=130.882
+sweep=6 R=8 samples=39200 checks=5600 s=137.546
+sweep=6 R=16 samples=41160 checks=5880 s=144.443
+sweep=7 R=12 samples=43120 checks=6160 s=151.167
+sweep=7 R=16 samples=45080 checks=6440 s=157.961
+sweep=7 R=8 samples=47040 checks=6720 s=164.407
+PASS samples=47040 checks=6720

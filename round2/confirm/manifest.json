@@ -1,0 +1,71 @@
+{
+ "tag": "confirm",
+ "utc": "2026-12-28T19:59:25.560076+00:00",
+ "r": [
+  8,
+  12,
+  16
+ ],
+ "q": [
+  8,
+  12,
+  24,
+  32,
+  48,
+  64,
+  96
+ ],
+ "sweeps": 8,
+ "trials": 7,
+ "seed": 717271,
+ "order_seed": 302813,
+ "cmd": [
+  "wsl.exe",
+  "--distribution",
+  "WSL_DISTRO",
+  "--exec",
+  "env",
+  "CUDA_VISIBLE_DEVICES=0",
+  "OMP_NUM_THREADS=1",
+  ".build/r2-sweep",
+  "round2/confirm",
+  "717271",
+  "8",
+  "7",
+  "8,12,16",
+  "8,12,24,32,48,64,96",
+  "joint",
+  "302813"
+ ],
+ "hardware": {
+  "timestamp": "2026/12/29 03:59:25.554",
+  "driver_version": "621.01",
+  "name": "NVIDIA GeForce RTX 5070 Ti",
+  "utilization.gpu": "0",
+  "memory.free": "7661",
+  "pstate": "P0",
+  "clocks.current.sm": "2505",
+  "clocks.current.memory": "14001",
+  "power.draw": "46.98",
+  "temperature.gpu": "40.85",
+  "pcie.link.gen.current": "5",
+  "pcie.link.width.current": "16"
+ },
+ "source": {
+  "src/gqa.cuh": "96973c115baf46b4f16884403de54b7b67d195412add6533385834ad05858c37",
+  "src/kvbench.cu": "142a777f926d37b943ffc1375cfbd72707001bf2f981d8d410ea0aac6ed41a70",
+  "round2/PROTOCOL.md": "f35caef2949fee9efa4bedda2a07af2f97c3f2429eccde45f6af6c4e85d2e017",
+  "round2/grouped.cuh": "e270a26890a053dd2b0cedc08db9b04fbe665887351c7db6b424280dc4f80778",
+  "round2/tiled.cuh": "d411fd1c4ed30225dac36e3725d42d927e39112decc6163eab5cdca143b5e2aa",
+  "round2/shared.cuh": "b1993b9c1f624513779872b394383a0e2e0592966dbcfdb71aaaa420b27c59a9",
+  "round2/sweep.cu": "9f7491b207d37aa539b2300531e048746fd613a10f39576ebebeedb315c0b4de",
+  "round2/probe.cu": "2a5ed89ee283ea6893eec9a7f380933c1ff358a1874a7fced022af0b4e4dedd1",
+  "round2/launch.py": "dedb6379d050cdd97e36cf12dd7d1f220be0e0fcddf7a1779a5fee6dd29d4549",
+  "round2/build.sh": "7fab72c7e41a08f7893e5bd3a4f89a8f8029ba84870dc6a7f02b935c274e307a",
+  "round2/reference.py": "026575ea81866b73ffb674969cfd650de93ad6627ccf615d3e50d91b5992be9f",
+  "scripts/run.py": "d7ab78a62e5c0fe237bf765f58f1fe7e27b90caf72c4f22ca0dc71754eabbfa9",
+  ".build/r2-sweep": "fa7ee47d430e172c6701be007bbd66471b1b718a9bf901560ba3f155e83ab371"
+ },
+ "fp64": "b0b16c7b1ea93a332d44bac6b2f75c322379d6867eb1c4e578370482284b5861",
+ "plan": "c982744970e14f0ce4b61248884cbb63334951a3a82e7e047272a7470f8fc473"
+}

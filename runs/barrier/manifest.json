@@ -1,0 +1,60 @@
+{
+  "machine_platform": "Windows-11-10.0.26100-SP0",
+  "launcher_python": "3.12.14",
+  "relative_command": [
+    "wsl.exe",
+    "--distribution",
+    "WSL_DISTRO",
+    "--exec",
+    "env",
+    "CUDA_VISIBLE_DEVICES=0",
+    "OMP_NUM_THREADS=1",
+    ".build/kvbench",
+    "runs/barrier",
+    "control",
+    "11443",
+    "8",
+    "7",
+    "1,8,16",
+    "1,8,32,64,96"
+  ],
+  "utc": "2026-12-28T19:11:41.819043+00:00",
+  "tag": "barrier",
+  "seed": 11443,
+  "sweeps": 8,
+  "trials": 7,
+  "runs": [
+    1,
+    8,
+    16
+  ],
+  "queries": [
+    1,
+    8,
+    32,
+    64,
+    96
+  ],
+  "sources": {
+    "src/gqa.cuh": "96973c115baf46b4f16884403de54b7b67d195412add6533385834ad05858c37",
+    "src/kvbench.cu": "142a777f926d37b943ffc1375cfbd72707001bf2f981d8d410ea0aac6ed41a70",
+    "build.sh": "1efa86db9fa03c841a1b812a938aea97a5ebe27cae5673cd8ae6e09b1912bab3",
+    "protocol/ROUND1.md": "71459425c9758bba206e2350f791330a466cef2e28f14b35fda439840eefb00a",
+    "scripts/run.py": "d7ab78a62e5c0fe237bf765f58f1fe7e27b90caf72c4f22ca0dc71754eabbfa9",
+    ".build/kvbench": "ab231538e2be28f3ffa13719f7deeeef45b9344833f601021d73fe3ba37dca7d"
+  },
+  "probe": {
+    "timestamp": "2026/12/29 03:11:41.754",
+    "driver_version": "621.01",
+    "name": "NVIDIA GeForce RTX 5070 Ti",
+    "utilization.gpu": "44",
+    "memory.free": "7632",
+    "pstate": "P1",
+    "clocks.current.sm": "2835",
+    "clocks.current.memory": "13801",
+    "power.draw": "230.65",
+    "temperature.gpu": "59.90",
+    "pcie.link.gen.current": "5",
+    "pcie.link.width.current": "16"
+  }
+}
