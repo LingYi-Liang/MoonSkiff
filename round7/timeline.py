@@ -160,16 +160,19 @@ def analyze(raw, out):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--raw", type=Path, default=ROOT / "prof")
+    p.add_argument("--raw", type=Path)
+    p.add_argument("--misses", type=int, choices=[8, 16, 64])
     p.add_argument("--out", type=Path)
     args = p.parse_args()
+    root = ROOT if not args.misses else ROOT / "density" / f"m{args.misses}"
+    raw = args.raw or root / "prof"
     if args.out:
-        analyze(args.raw, args.out)
+        analyze(raw, args.out)
     else:
         with TemporaryDirectory() as td:
-            analyze(args.raw, Path(td))
+            analyze(raw, Path(td))
             path = Path(td) / "timeline.csv"
-            require(path.read_bytes() == (ROOT / "results" / path.name).read_bytes(), "timeline")
+            require(path.read_bytes() == (root / "results" / path.name).read_bytes(), "timeline")
 
 
 if __name__ == "__main__":

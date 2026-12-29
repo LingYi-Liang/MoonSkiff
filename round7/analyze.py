@@ -126,9 +126,10 @@ def load(raw, groups, misses=32):
                 target[i] = v
             n += 1
         require(n == 24 * 268, n)
-    require(len(data) == 2 * 4 * 67 and all(len(x) == 48 for x in data.values()), "incomplete matrix")
-    require(len(axes) == 48 * 6, "map coverage")
-    require(len(outputs) == 48 * 4 * 5, "output coverage")
+    seeds = sum(map(len, groups.values()))
+    require(len(data) == 2 * 4 * 67 and all(len(x) == seeds for x in data.values()), "incomplete matrix")
+    require(len(axes) == seeds * 6, "map coverage")
+    require(len(outputs) == seeds * 4 * 5, "output coverage")
     for i in {x for g in groups.values() for x in g}:
         for w in WORKS:
             # Reordering the destination leaves the logical feed unchanged.

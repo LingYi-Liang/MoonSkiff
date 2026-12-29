@@ -2,7 +2,15 @@
 
 Reproducible experiments on how KV cache layout, transfer APIs and attention kernels interact across memory tiers.
 
-**Does the fastest static KV copy survive a changing address map?** Six reproducible studies on a single RTX 5070 Ti. [第六轮中文结论](round6/README.md) · [Fixed maps](round5/README.md) · [Reproduction](REPRODUCE.md)
+**Does the faster KV refill still win when it competes with attention and GEMM?** Seven reproducible studies on one RTX 5070 Ti. [第七轮中文结论](round7/README.md) · [Dynamic plans](round6/README.md) · [Reproduction](REPRODUCE.md)
+
+## A faster copy can slow the computation it overlaps
+
+Round 7 keeps the miss plan on the GPU. One leader and three follower layers share the indices. The consumer runs indexed BF16 attention and cuBLAS projection with explicit per-layer dependencies. We time the joined work and independently trace GPU kernel intervals.
+
+With 32 misses per request and shuffled source rows, a held-out comparison found a real pairwise reversal. Bundling the three followers won 22 of 24 seeds without background compute. With GEMM, the tiled strategy won 23 of 24. Across all seven strategies, no cell showed a clear overall winner changing from idle to loaded under the predeclared rule. The primary second process saw a substantial change in desktop load, so the primary, repetition and holdout are reported separately. This is a controlled four-layer replay, not model serving.
+
+[Measurement protocol](round7/PROTOCOL.md) · [Holdout](round7/holdout/results/check.csv) · [CUPTI analysis](round7/results/timeline.csv) · [Upstream assessment](round7/UPSTREAM.md)
 
 ## From logical Top-K to ready KV
 
@@ -51,7 +59,7 @@ For the fixed-layout study, a clear win requires a pooled slower/faster ratio �
 python3 -B -X utf8 verify.py
 ```
 
-Python 3.12 standard library only for offline verification. GPU builds for rounds 5 and 6 use pinned vLLM sources. [GPU commands and environment](REPRODUCE.md) · [Rounds 1–4 export provenance](EXPORT.json)
+Python 3.12 standard library only for offline verification. GPU builds for rounds 5–7 use pinned vLLM sources. [GPU commands and environment](REPRODUCE.md) · [Rounds 1–4 export provenance](EXPORT.json)
 
 | Study | Question | Inputs and results |
 |---|---|---|
@@ -62,6 +70,7 @@ Python 3.12 standard library only for offline verification. GPU builds for round
 | 4 | Does the gain survive writer cost and a stronger transfer API? | [CUDA writer](round4/cycle.cu) · [Six paths](round4/challenge/PROTOCOL.md) · [Dynamic replay](round4/dynamic/PROTOCOL.md) · [Results](round4/results/) |
 | 5 | Does compact refill depend on source or destination locality? | [Runner](round5/locality.cu) · [Controls](round5/control/PROTOCOL.md) · [Outcomes](round5/README.md) · [Recompute](round5/analyze.py) |
 | 6 | Does the static result survive resolution, readback and dynamic submission? | [Runner](round6/dynamic.cu) · [Findings](round6/README.md) · [Controls](round6/chain/PROTOCOL.md) · [Reproduction](round6/REPRODUCE.md) |
+| 7 | Which refill strategy wins with concurrent compute? | [Runner](round7/overlap.cu) · [Attention and GEMM](round7/compute.cuh) · [Miss rates](round7/density/PROTOCOL.md) · [Request order](round7/skew/PROTOCOL.md) · [Findings](round7/README.md) |
 
 ## Scope
 

@@ -1,0 +1,27 @@
+hash_size=8193 smem=75300
+cuBLAS=130101 M=32 K=2048 N=8192
+seed=10401 checks=180
+seed=10402 checks=360
+seed=10403 checks=540
+seed=10404 checks=720
+seed=10405 checks=900
+seed=10406 checks=1080
+seed=10407 checks=1260
+seed=10408 checks=1440
+seed=10409 checks=1620
+seed=10410 checks=1800
+seed=10411 checks=1980
+seed=10412 checks=2160
+seed=10413 checks=2340
+seed=10414 checks=2520
+seed=10415 checks=2700
+seed=10416 checks=2880
+seed=10417 checks=3060
+seed=10418 checks=3240
+seed=10419 checks=3420
+seed=10420 checks=3600
+seed=10421 checks=3780
+seed=10422 checks=3960
+seed=10423 checks=4140
+seed=10424 checks=4320
+complete

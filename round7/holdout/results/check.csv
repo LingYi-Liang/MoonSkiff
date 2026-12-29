@@ -1,0 +1,5 @@
+metric,work,first,second,first_us,second_us,V_savings_pct,V_wins,clear
+wall_us,idle,bundle,tiles,111.2183035,127.6555,9.58961401892,22,1
+wall_us,gemm,tiles,bundle,124.144393,138.801232,10.7413441787,23,1
+event_us,idle,bundle,tiles,110.0657115,120.979428,9.54641402125,22,1
+event_us,gemm,tiles,bundle,121.900571,136.277714,10.6309563229,23,1

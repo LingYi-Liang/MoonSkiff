@@ -1,0 +1,1240 @@
+{
+ "observed_utc": "2026-12-29",
+ "note": "Search snapshot, not exhaustive. Numbers, state at lookup, terms and selected path matches. A file match need not be a duplicate.",
+ "vllm-project/vllm": {
+  "filters": [
+   "\"HiSparse\" \"prefetch\" in:title",
+   "\"HiSparse\" \"overlap\" in:title,body",
+   "\"hisparse_gather_compact\" in:title,body,comments",
+   "\"HiSparse\" \"gather\" in:title,body",
+   "\"HiSparse\" \"SM\" in:title,body",
+   "\"HiSparse\" \"cudaGraph\" \"benchmark\" in:title,body",
+   "\"HiSparse\" \"GEMM\" in:body,title",
+   "\"benchmark_hisparse_gather\" in:body,title,comments",
+   "\"HiSparse\" \"contention\" in:title,body",
+   "\"HiSparse\" \"bounded\" in:title,body",
+   "\"sparse\" \"gather\" \"copy stream\" in:title,body",
+   "\"kv offload\" \"SM usage\" in:title,body",
+   "\"HiSparse\" \"zero-SM\" in:title,body",
+   "\"group\" \"HiSparse\" \"fuse\" in:title,body",
+   "\"follower\" \"gather\" \"HiSparse\" in:title,body",
+   "\"follower\" \"prefetch\" \"kernel\" in:title,body",
+   "\"HiSparse\" \"persistent\" in:title,body",
+   "\"multi-layer\" \"HiSparse\" in:title,body",
+   "\"HiSparse\" \"bundle\" in:title,body",
+   "\"fused\" \"HiSparse\" \"gather\" in:title,body",
+   "\"HiSparse\" \"cross-layer\" in:title,body",
+   "\"HiSparse\" \"multi-layer\" in:comments,body,title",
+   "\"HiSparse\" \"warp\" \"SM\" in:body,title",
+   "is:pr \"hisparse\" in:title",
+   "is:pr \"index-sharing\" \"follower\" in:body,title",
+   "is:pr \"compact gather\" \"decode\" in:body,title",
+   "is:pr \"hisparse_gather_plan\" in:body,title",
+   "is:pr \"bounded copy\" in:body,title"
+  ],
+  "counts": {
+   "OPEN": 178,
+   "CLOSED": 87,
+   "MERGED": 164
+  },
+  "prs": {
+   "OPEN": [
+    42791,
+    49121,
+    49301,
+    50021,
+    51443,
+    51710,
+    53592,
+    55097,
+    56426,
+    57115,
+    57358,
+    58041,
+    58220,
+    58328,
+    58563,
+    58852,
+    59283,
+    59342,
+    59535,
+    59567,
+    59648,
+    59916,
+    60075,
+    60220,
+    60545,
+    60734,
+    60751,
+    60806,
+    60835,
+    61121,
+    61282,
+    61360,
+    62000,
+    62166,
+    62284,
+    62411,
+    63104,
+    63289,
+    63335,
+    63745,
+    63758,
+    63970,
+    64240,
+    64344,
+    64865,
+    64875,
+    65381,
+    65905,
+    65953,
+    65970,
+    66038,
+    66071,
+    66088,
+    66138,
+    66788,
+    66862,
+    66897,
+    66909,
+    67208,
+    67219,
+    67262,
+    67276,
+    67397,
+    67419,
+    67554,
+    67737,
+    67740,
+    67760,
+    68301,
+    68475,
+    69057,
+    69059,
+    69158,
+    69247,
+    69340,
+    69343,
+    69596,
+    69758,
+    69831,
+    69866,
+    69874,
+    69923,
+    69943,
+    69946,
+    69983,
+    70007,
+    70256,
+    70259,
+    70358,
+    70372,
+    70535,
+    70602,
+    70656,
+    70684,
+    70933,
+    71114,
+    71326,
+    71344,
+    71721,
+    72024,
+    72064,
+    72136,
+    72391,
+    72535,
+    72606,
+    72691,
+    72694,
+    72789,
+    72882,
+    72958,
+    73227,
+    73372,
+    73418,
+    73422,
+    73505,
+    73659,
+    73675,
+    73680,
+    73700,
+    73732,
+    73767,
+    73790,
+    73937,
+    74017,
+    74025,
+    74071,
+    74132,
+    74163,
+    74193,
+    74315,
+    74322,
+    74326,
+    74392,
+    74410,
+    74443,
+    74466,
+    74529,
+    74532,
+    74722,
+    74739,
+    75164,
+    75369,
+    75372,
+    75567,
+    75672,
+    75833,
+    75928,
+    75963,
+    76002,
+    76483,
+    76619,
+    76710,
+    76735,
+    76838,
+    77100,
+    77152,
+    77164,
+    77205,
+    77364,
+    77386,
+    77387,
+    77427,
+    77517,
+    77519,
+    77562,
+    77665,
+    77684,
+    77689,
+    77831,
+    78004,
+    78008,
+    78074,
+    78192,
+    78298,
+    78456,
+    78519,
+    78539,
+    78608
+   ],
+   "MERGED": [
+    51323,
+    51335,
+    53073,
+    53781,
+    55277,
+    55528,
+    55671,
+    55866,
+    56061,
+    56395,
+    56629,
+    56825,
+    57027,
+    57041,
+    57049,
+    57077,
+    57169,
+    57285,
+    57405,
+    57458,
+    57640,
+    57930,
+    58305,
+    58725,
+    58949,
+    59007,
+    59036,
+    59209,
+    59235,
+    59246,
+    59282,
+    59309,
+    59412,
+    59450,
+    59465,
+    59485,
+    59494,
+    59495,
+    59651,
+    59688,
+    59751,
+    59934,
+    60060,
+    60083,
+    60103,
+    60107,
+    60108,
+    60130,
+    60161,
+    60285,
+    60358,
+    60417,
+    60429,
+    60505,
+    60647,
+    60682,
+    60805,
+    60843,
+    60869,
+    60941,
+    61023,
+    61051,
+    61243,
+    61263,
+    61277,
+    61455,
+    61463,
+    61543,
+    61589,
+    61609,
+    61659,
+    61668,
+    61680,
+    61974,
+    62242,
+    62384,
+    62592,
+    62739,
+    62979,
+    62989,
+    63673,
+    63801,
+    63827,
+    63888,
+    63921,
+    63956,
+    63976,
+    64119,
+    64176,
+    64238,
+    64534,
+    64559,
+    64562,
+    64841,
+    64989,
+    65201,
+    65214,
+    65448,
+    65522,
+    65555,
+    65607,
+    65717,
+    65788,
+    65888,
+    66502,
+    66549,
+    66631,
+    67041,
+    67042,
+    67084,
+    67185,
+    67338,
+    67486,
+    67510,
+    67516,
+    67568,
+    67680,
+    67753,
+    67882,
+    67941,
+    68014,
+    68586,
+    68729,
+    68747,
+    68771,
+    68785,
+    68820,
+    68941,
+    68967,
+    69026,
+    69086,
+    69627,
+    69656,
+    69738,
+    69814,
+    69882,
+    69901,
+    70110,
+    70187,
+    70289,
+    70349,
+    71062,
+    71176,
+    71267,
+    71466,
+    71530,
+    71629,
+    71949,
+    73203,
+    73213,
+    73321,
+    73348,
+    73413,
+    73601,
+    74126,
+    74416,
+    74467,
+    74492,
+    74702,
+    74707,
+    74770,
+    75084,
+    75724,
+    76190
+   ],
+   "CLOSED": [
+    42576,
+    46326,
+    48404,
+    49629,
+    51319,
+    51324,
+    52149,
+    52760,
+    53583,
+    53782,
+    54725,
+    55398,
+    55970,
+    56008,
+    56109,
+    56158,
+    56650,
+    56946,
+    57198,
+    57240,
+    57349,
+    57452,
+    57457,
+    57602,
+    57939,
+    58256,
+    58374,
+    58805,
+    58963,
+    58965,
+    59274,
+    59319,
+    59430,
+    59633,
+    60117,
+    60419,
+    60424,
+    60706,
+    60707,
+    60803,
+    61234,
+    61769,
+    62230,
+    62401,
+    62581,
+    62604,
+    62809,
+    63858,
+    63866,
+    64191,
+    64260,
+    64566,
+    64611,
+    64732,
+    64925,
+    65335,
+    65403,
+    65544,
+    65921,
+    66033,
+    66035,
+    67374,
+    67676,
+    67974,
+    67979,
+    68726,
+    68787,
+    69080,
+    69869,
+    71980,
+    71982,
+    72130,
+    72212,
+    72801,
+    72929,
+    73070,
+    73397,
+    73403,
+    73451,
+    73496,
+    73658,
+    73746,
+    74314,
+    74814,
+    76431,
+    76791,
+    76971
+   ]
+  },
+  "selected_paths": {
+   "46326": [
+    "csrc/libtorch_stable/hisparse_kernels.cu"
+   ],
+   "49121": [
+    "csrc/libtorch_stable/hisparse_kernels.cu"
+   ],
+   "49629": [
+    "csrc/libtorch_stable/hisparse_kernels.cu"
+   ],
+   "51323": [
+    "csrc/libtorch_stable/hisparse_kernels.cu"
+   ],
+   "51335": [
+    "csrc/libtorch_stable/hisparse_kernels.cu"
+   ],
+   "52760": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "53073": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "53592": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "53781": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "53782": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "54725": [
+    "benchmarks/hisparse_pd/README.md",
+    "benchmarks/hisparse_pd/hisparse_vs_gpu_kv.sh",
+    "benchmarks/hisparse_pd/pd_bench.sh",
+    "benchmarks/hisparse_pd/slurm/bench.sbatch",
+    "benchmarks/hisparse_pd/slurm/build.sbatch",
+    "benchmarks/hisparse_pd/slurm/envcheck.sbatch",
+    "benchmarks/hisparse_pd/summarize_ab.py",
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "55970": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56008": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56061": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56109": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56158": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56395": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56629": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56650": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "56825": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "57240": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "tests/kernels/attention/test_hisparse_kernels.py",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "57602": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "tests/kernels/attention/test_hisparse_kernels.py",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "58305": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "58852": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "59209": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "59235": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "59309": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "59465": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60103": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60130": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60358": [
+    "csrc/hisparse_kernels.cu"
+   ],
+   "60424": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60429": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60647": [
+    "csrc/libtorch_stable/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60682": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60706": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "60869": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "61234": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "61243": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "61263": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "61659": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "61668": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "61680": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "62166": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "62592": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "62739": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "63289": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "63801": [
+    "benchmarks/kernels/benchmark_hisparse_gather.py",
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "64534": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "64559": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "64732": [
+    "csrc/hisparse_kernels.cu"
+   ],
+   "64989": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "65381": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "65905": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "65970": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "67262": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "67510": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "67568": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "67974": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "68475": [
+    "vllm/v1/hisparse/gather.py",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "68747": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "68941": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "69057": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "69247": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "69901": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "71114": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "71267": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "71629": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "72694": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "73496": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "73505": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "73659": [
+    "benchmarks/hisparse/README.md",
+    "benchmarks/hisparse/benchmark.py",
+    "benchmarks/hisparse/hisparse_ab_worker.py",
+    "benchmarks/hisparse/summarize.py",
+    "benchmarks/hisparse/workload.py",
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "73767": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "73937": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "74071": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "74126": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "74322": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "74326": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "74443": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "74739": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "74770": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "75833": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "77100": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "77152": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "77164": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "77205": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "77386": [
+    "csrc/hisparse_kernels.cu"
+   ],
+   "77427": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "77517": [
+    "csrc/hisparse_kernels.cu",
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "78074": [
+    "vllm/v1/hisparse/runtime.py"
+   ],
+   "78456": [
+    "vllm/v1/hisparse/runtime.py"
+   ]
+  }
+ },
+ "vllm-project/vllm-ascend": {
+  "filters": [
+   "\"HiSparse\" \"follower\" \"gather\" in:body,title",
+   "\"HiSparse\" \"overlap\" \"prefetch\" in:body,title",
+   "\"HiSparse\" \"multi-layer\" in:body,title",
+   "\"HiSparse\" \"contention\" in:body,title",
+   "\"HiSparse\" \"cross-layer\" \"gather\" in:body,title",
+   "\"HiSparse\" \"copy stream\" in:body,title",
+   "\"hisparse_gather_compact\" in:body,title,comments",
+   "\"HiSparse\" \"plane\" \"refill\" in:body,title",
+   "is:pr \"hisparse\" in:title",
+   "is:pr \"index-sharing\" \"follower\" in:body,title",
+   "is:pr \"compact gather\" \"decode\" in:title,body"
+  ],
+  "counts": {
+   "OPEN": 95,
+   "CLOSED": 57,
+   "MERGED": 89
+  },
+  "prs": {
+   "OPEN": [
+    18360,
+    19109,
+    19301,
+    19911,
+    19962,
+    19963,
+    21853,
+    21920,
+    22130,
+    22373,
+    22649,
+    22772,
+    22806,
+    23027,
+    23121,
+    23142,
+    23264,
+    23280,
+    23416,
+    23445,
+    23446,
+    23449,
+    23451,
+    23689,
+    23795,
+    23796,
+    23855,
+    24040,
+    24049,
+    24058,
+    24128,
+    24360,
+    24470,
+    24548,
+    24684,
+    24811,
+    24814,
+    25193,
+    25238,
+    25250,
+    25317,
+    25353,
+    25531,
+    25555,
+    25829,
+    25931,
+    25943,
+    25979,
+    25980,
+    26024,
+    26100,
+    26107,
+    26173,
+    26281,
+    26443,
+    26477,
+    26582,
+    26600,
+    26615,
+    26653,
+    26770,
+    26771,
+    27000,
+    27002,
+    27031,
+    27103,
+    27104,
+    27119,
+    27233,
+    27426,
+    27482,
+    27483,
+    27508,
+    27738,
+    27770,
+    27897,
+    28014,
+    28333,
+    28466,
+    28595,
+    28652,
+    28665,
+    28734,
+    28815,
+    28918,
+    28989,
+    29013,
+    29017,
+    29029,
+    29112,
+    29143,
+    29154,
+    29168,
+    29195,
+    29214
+   ],
+   "MERGED": [
+    13697,
+    14941,
+    15197,
+    16597,
+    20856,
+    20926,
+    21892,
+    21924,
+    21938,
+    22062,
+    22065,
+    22109,
+    22181,
+    22355,
+    22600,
+    22666,
+    22716,
+    23038,
+    23156,
+    23263,
+    23319,
+    23384,
+    23422,
+    23442,
+    23495,
+    23536,
+    23561,
+    23584,
+    23658,
+    23683,
+    23704,
+    23751,
+    23971,
+    23973,
+    23980,
+    23997,
+    23998,
+    24068,
+    24103,
+    24187,
+    24252,
+    24282,
+    24299,
+    24530,
+    24565,
+    24657,
+    24697,
+    24698,
+    24708,
+    24725,
+    24784,
+    24939,
+    25101,
+    25137,
+    25348,
+    25368,
+    25715,
+    25817,
+    25853,
+    25922,
+    25932,
+    26034,
+    26049,
+    26123,
+    26131,
+    26137,
+    26591,
+    26686,
+    26786,
+    26788,
+    27003,
+    27079,
+    27326,
+    27370,
+    27481,
+    27577,
+    27647,
+    27696,
+    27762,
+    27772,
+    27872,
+    27952,
+    28040,
+    28063,
+    28141,
+    28211,
+    28358,
+    28907,
+    28991
+   ],
+   "CLOSED": [
+    13432,
+    14787,
+    14940,
+    15227,
+    16326,
+    20640,
+    21669,
+    22069,
+    22173,
+    22209,
+    22255,
+    22371,
+    22548,
+    22760,
+    23034,
+    23105,
+    23336,
+    23441,
+    23539,
+    23581,
+    23782,
+    23830,
+    23854,
+    23868,
+    23962,
+    24050,
+    24057,
+    24144,
+    24180,
+    24285,
+    24332,
+    24613,
+    24827,
+    25010,
+    25139,
+    25187,
+    25560,
+    25564,
+    25586,
+    25714,
+    25721,
+    25733,
+    25740,
+    25782,
+    25840,
+    25907,
+    25909,
+    26029,
+    26215,
+    26292,
+    26583,
+    26611,
+    26612,
+    27816,
+    27927,
+    28596,
+    28944
+   ]
+  },
+  "selected_paths": {
+   "19109": [
+    "vllm_ascend/ops/triton/hisparse_gather_global.py",
+    "vllm_ascend/ops/triton/hisparse_gather_persistent.py",
+    "vllm_ascend/ops/triton/hisparse_resident_gather.py"
+   ],
+   "20926": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "21892": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "22062": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "22069": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "22173": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "22666": [
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_compact.py",
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_plan.py"
+   ],
+   "22806": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23263": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23416": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23451": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23782": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23795": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23796": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23854": [
+    "tests/e2e/pull_request/one_card/test_hisparse_fused_prefetch_sfa.py",
+    "tests/ut/hisparse/test_fused_prefetch.py",
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "23973": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "24144": [
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_compact.py",
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_plan.py",
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "24252": [
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_compact.py",
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_plan.py"
+   ],
+   "24360": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "24470": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "24684": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "24784": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "24827": [
+    "tests/ut/hisparse/test_urma_prefetch.py",
+    "vllm_ascend/hisparse/cache_ops.py",
+    "vllm_ascend/hisparse/urma_prefetch.py"
+   ],
+   "25348": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "25555": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "25560": [
+    "tests/ut/hisparse/test_urma_prefetch.py",
+    "vllm_ascend/hisparse/cache_ops.py",
+    "vllm_ascend/hisparse/urma_prefetch.py"
+   ],
+   "25733": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "25931": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "25943": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "25979": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "26024": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "26029": [
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/test_hisparse_cpu_gather.py",
+    "tests/ut/hisparse/test_gather_row_cpu.py",
+    "tests/ut/hisparse/test_gather_row_cpu_h2d.py",
+    "vllm_ascend/hisparse/cache_ops.py",
+    "vllm_ascend/hisparse/gather_row.py"
+   ],
+   "26131": [
+    "tests/ut/hisparse/test_urma_prefetch.py",
+    "vllm_ascend/hisparse/cache_ops.py",
+    "vllm_ascend/hisparse/urma_prefetch.py"
+   ],
+   "26173": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "26443": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "26582": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "26583": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "27000": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "27103": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "27104": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "27508": [
+    "tests/ut/hisparse/test_gather_row_decode_work.py",
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "27738": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "27927": [
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_compact.py",
+    "tests/e2e/nightly/single_node/ops/singlecard_ops/triton/test_hisparse_gather_plan.py",
+    "vllm_ascend/hisparse/cache_ops.py",
+    "vllm_ascend/hisparse/split_prefetch.py"
+   ],
+   "28358": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "28466": [
+    "csrc/hisparse_ccu/prefetch.cpp",
+    "vllm_ascend/hisparse/cache_ops.py",
+    "vllm_ascend/hisparse/ccu_prefetch.py"
+   ],
+   "28918": [
+    "vllm_ascend/hisparse/urma_prefetch.py"
+   ],
+   "28989": [
+    "vllm_ascend/hisparse/cache_ops.py"
+   ],
+   "29112": [
+    "tests/ut/hisparse/test_urma_prefetch.py",
+    "vllm_ascend/hisparse/urma_prefetch.py"
+   ],
+   "29195": [
+    "vllm_ascend/hisparse/urma_prefetch.py"
+   ],
+   "29214": [
+    "tests/ut/hisparse/test_urma_prefetch.py",
+    "vllm_ascend/hisparse/urma/prefetch.py"
+   ]
+  }
+ }
+}

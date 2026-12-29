@@ -1,0 +1,36 @@
+{
+  "event_us": {
+    "all_method_winners": {
+      "undecided": 20
+    },
+    "overall_flips": 0,
+    "pair_flips": 11,
+    "parallel_vs_serial": {
+      "parallel": 67
+    },
+    "vs_main": {
+      "attn": {},
+      "combined": {},
+      "gemm": {},
+      "idle": {},
+      "pipeline": {}
+    }
+  },
+  "wall_us": {
+    "all_method_winners": {
+      "undecided": 20
+    },
+    "overall_flips": 0,
+    "pair_flips": 7,
+    "parallel_vs_serial": {
+      "parallel": 66
+    },
+    "vs_main": {
+      "attn": {},
+      "combined": {},
+      "gemm": {},
+      "idle": {},
+      "pipeline": {}
+    }
+  }
+}

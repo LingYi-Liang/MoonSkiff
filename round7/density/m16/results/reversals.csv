@@ -1,0 +1,12 @@
+metric,src,dst,work,pool,idle_winner,loaded_winner
+wall_us,packed,packed,gemm,tiles-bundle16,bundle16,tiles
+wall_us,perm,packed,gemm,tiles-bundle,bundle,tiles
+wall_us,packed,perm,gemm,pr77386-bundle,bundle,pr77386
+wall_us,packed,perm,gemm,tiles-bundle,bundle,tiles
+wall_us,packed,perm,gemm,tiles-bundle16,bundle16,tiles
+event_us,packed,packed,gemm,pr77386-bundle,bundle,pr77386
+event_us,packed,packed,gemm,tiles-bundle16,bundle16,tiles
+event_us,perm,packed,gemm,tiles-bundle,bundle,tiles
+event_us,packed,perm,gemm,pr77386-bundle,bundle,pr77386
+event_us,packed,perm,gemm,tiles-bundle,bundle,tiles
+event_us,packed,perm,gemm,tiles-bundle16,bundle16,tiles

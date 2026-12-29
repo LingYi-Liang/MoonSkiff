@@ -1,0 +1,22 @@
+{
+  "sources": {
+    "main.cu": [
+      "5259aa0aff8e73ccce547c7593114587bc0e1727",
+      "csrc/hisparse_kernels.cu",
+      "69494c043fd6d5d7fe146403a30a393ea1193ed2"
+    ],
+    "pr.cu": [
+      "d5e599e64ac36cdee9b632263c2d637f12ce950d",
+      "csrc/hisparse_kernels.cu",
+      "cb479f3d87ee2d02e31611f350956c0ae79c80ce"
+    ],
+    "cuda_compat.h": [
+      "5259aa0aff8e73ccce547c7593114587bc0e1727",
+      "csrc/core/cuda_compat.h",
+      "3be70a7afb459556bd2bb0810a2e1b3582ef6517"
+    ]
+  },
+  "resident_sha256": "59a5395d7bb32a0dac5391c5e9b59ad289a6ed1c1a20d37c1957ee0e84e1672f",
+  "runtime_blob": "30d37f0da1da4ce986d4814ed41bcfe9ddce6dcb",
+  "fixture_sha256": "1d971857d9e6818817d277663b3fe4a3f436b6436c87b5e5edfa35d748406a98"
+}
