@@ -1,0 +1,26 @@
+hash_size=8193 smem=75300
+seed=2701 final_state_checks=42
+seed=2702 final_state_checks=84
+seed=2703 final_state_checks=126
+seed=2704 final_state_checks=168
+seed=2705 final_state_checks=210
+seed=2706 final_state_checks=252
+seed=2707 final_state_checks=294
+seed=2708 final_state_checks=336
+seed=2709 final_state_checks=378
+seed=2710 final_state_checks=420
+seed=2711 final_state_checks=462
+seed=2712 final_state_checks=504
+seed=2713 final_state_checks=546
+seed=2714 final_state_checks=588
+seed=2715 final_state_checks=630
+seed=2716 final_state_checks=672
+seed=2717 final_state_checks=714
+seed=2718 final_state_checks=756
+seed=2719 final_state_checks=798
+seed=2720 final_state_checks=840
+seed=2721 final_state_checks=882
+seed=2722 final_state_checks=924
+seed=2723 final_state_checks=966
+seed=2724 final_state_checks=1008
+complete

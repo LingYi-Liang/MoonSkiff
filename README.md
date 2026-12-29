@@ -2,7 +2,15 @@
 
 Reproducible experiments on how KV cache layout, transfer APIs and attention kernels interact across memory tiers.
 
-**Can address order change which KV refill is faster?** Five reproducible studies on a single RTX 5070 Ti. [第五轮中文结论](round5/README.md) · [First four studies](#write-evict-reload-attend) · [Reproduction](REPRODUCE.md)
+**Does the fastest static KV copy survive a changing address map?** Six reproducible studies on a single RTX 5070 Ti. [第六轮中文结论](round6/README.md) · [Fixed maps](round5/README.md) · [Reproduction](REPRODUCE.md)
+
+## From logical Top-K to ready KV
+
+Round 6 replays 32 stateful steps through the vLLM CUDA residency resolver. For a 1.125 MiB refill at 98.4375% hot hits, a device gather beat even the faster of two CPU-planned batches in 17 of 18 conditions under the paired decision rule. One was inconclusive. The packed CUDA Graph case took 65.12 µs on main, 107.49 µs with bounded index readback and 161.55 µs with full readback. All three measure synchronized step wall time.
+
+On a one-sided shuffle, the median CPU time building the bounded batch list stayed near 2 µs. Time inside the CUDA batch API rose from 9.84 to 233–234 µs. A separate chain test removed the host wait at each step boundary. The host alternatives still did not win. This is synthetic single-layer decode, without the model or attention kernel.
+
+[Protocol](round6/PROTOCOL.md) · [Step timings](round6/results/timing.csv) · [Host phases](round6/results/stages.csv) · [Chained replay](round6/chain/results/timing.csv)
 
 ## Same bytes, same hit rate, different address order
 
@@ -43,7 +51,7 @@ For the fixed-layout study, a clear win requires a pooled slower/faster ratio �
 python3 -B -X utf8 verify.py
 ```
 
-Python 3.12 standard library only for offline verification. Round 5 GPU builds use two pinned vLLM source files. [GPU commands and environment](REPRODUCE.md) · [Rounds 1–4 export provenance](EXPORT.json)
+Python 3.12 standard library only for offline verification. GPU builds for rounds 5 and 6 use pinned vLLM sources. [GPU commands and environment](REPRODUCE.md) · [Rounds 1–4 export provenance](EXPORT.json)
 
 | Study | Question | Inputs and results |
 |---|---|---|
@@ -53,6 +61,7 @@ Python 3.12 standard library only for offline verification. Round 5 GPU builds u
 | 3, controls | How much do the old submission order, packing and request sizes matter? | [Native schedule](round3/BRIDGE.md) · [Equal halves](round3/SPLIT.md) · [Paired contrasts](round3/results/split.csv) · [Selection replay](round3/results/transfer.csv) |
 | 4 | Does the gain survive writer cost and a stronger transfer API? | [CUDA writer](round4/cycle.cu) · [Six paths](round4/challenge/PROTOCOL.md) · [Dynamic replay](round4/dynamic/PROTOCOL.md) · [Results](round4/results/) |
 | 5 | Does compact refill depend on source or destination locality? | [Runner](round5/locality.cu) · [Controls](round5/control/PROTOCOL.md) · [Outcomes](round5/README.md) · [Recompute](round5/analyze.py) |
+| 6 | Does the static result survive resolution, readback and dynamic submission? | [Runner](round6/dynamic.cu) · [Findings](round6/README.md) · [Controls](round6/chain/PROTOCOL.md) · [Reproduction](round6/REPRODUCE.md) |
 
 ## Scope
 

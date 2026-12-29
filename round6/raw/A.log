@@ -1,0 +1,29 @@
+device=NVIDIA GeForce RTX 5070 Ti sm=120 driver_api=13050 runtime=13000
+hash_size=8193 smem=75300
+pack64 counts and sample payload checks passed: 0 1 31 32 64 65 2048
+stale-list negative control detected 294912 mismatches
+seed=2101 step_checks=3456 final_state_checks=108 records=3456
+seed=2102 step_checks=6912 final_state_checks=216 records=6912
+seed=2103 step_checks=10368 final_state_checks=324 records=10368
+seed=2104 step_checks=13824 final_state_checks=432 records=13824
+seed=2105 step_checks=17280 final_state_checks=540 records=17280
+seed=2106 step_checks=20736 final_state_checks=648 records=20736
+seed=2107 step_checks=24192 final_state_checks=756 records=24192
+seed=2108 step_checks=27648 final_state_checks=864 records=27648
+seed=2109 step_checks=31104 final_state_checks=972 records=31104
+seed=2110 step_checks=34560 final_state_checks=1080 records=34560
+seed=2111 step_checks=38016 final_state_checks=1188 records=38016
+seed=2112 step_checks=41472 final_state_checks=1296 records=41472
+seed=2113 step_checks=44928 final_state_checks=1404 records=44928
+seed=2114 step_checks=48384 final_state_checks=1512 records=48384
+seed=2115 step_checks=51840 final_state_checks=1620 records=51840
+seed=2116 step_checks=55296 final_state_checks=1728 records=55296
+seed=2117 step_checks=58752 final_state_checks=1836 records=58752
+seed=2118 step_checks=62208 final_state_checks=1944 records=62208
+seed=2119 step_checks=65664 final_state_checks=2052 records=65664
+seed=2120 step_checks=69120 final_state_checks=2160 records=69120
+seed=2121 step_checks=72576 final_state_checks=2268 records=72576
+seed=2122 step_checks=76032 final_state_checks=2376 records=76032
+seed=2123 step_checks=79488 final_state_checks=2484 records=79488
+seed=2124 step_checks=82944 final_state_checks=2592 records=82944
+complete

@@ -1,6 +1,6 @@
 # Reproduction
 
-For the new sparse-refill study, see [Round 5 build and replay instructions](round5/REPRODUCE.md). The top-level verifier includes the primary, control and repeat results.
+For sparse refill, see [Round 5 static plans](round5/REPRODUCE.md) and [Round 6 dynamic plans](round6/REPRODUCE.md). The top-level verifier includes all six studies and their controls.
 
 Use Python 3.12 at the project root. No installation, GPU or network is required to reconstruct the archived numerical tables.
 

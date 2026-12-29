@@ -1,0 +1,113 @@
+{
+  "eager/device": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "eager/host": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "eager/live": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "eager/main_vs_best_host": {
+    "reversals": 0,
+    "winners": {
+      "main": 8,
+      "undecided": 1
+    }
+  },
+  "eager/main_vs_full": {
+    "reversals": 0,
+    "winners": {
+      "main": 9
+    }
+  },
+  "eager/main_vs_known": {
+    "reversals": 0,
+    "winners": {
+      "main": 9
+    }
+  },
+  "eager/main_vs_pack64": {
+    "reversals": 0,
+    "winners": {
+      "main": 8,
+      "undecided": 1
+    }
+  },
+  "eager/main_vs_pr77386": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "eager/main_vs_wide": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "graph/device": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "graph/host": {
+    "reversals": 0,
+    "winners": {
+      "pack64": 5,
+      "undecided": 4
+    }
+  },
+  "graph/live": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "graph/main_vs_best_host": {
+    "reversals": 0,
+    "winners": {
+      "main": 9
+    }
+  },
+  "graph/main_vs_full": {
+    "reversals": 0,
+    "winners": {
+      "main": 9
+    }
+  },
+  "graph/main_vs_known": {
+    "reversals": 0,
+    "winners": {
+      "main": 9
+    }
+  },
+  "graph/main_vs_pack64": {
+    "reversals": 0,
+    "winners": {
+      "main": 9
+    }
+  },
+  "graph/main_vs_pr77386": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  },
+  "graph/main_vs_wide": {
+    "reversals": 0,
+    "winners": {
+      "undecided": 9
+    }
+  }
+}

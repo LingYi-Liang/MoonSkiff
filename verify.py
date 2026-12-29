@@ -1,4 +1,4 @@
-"""Rebuild all five studies offline. No installs or GPU use."""
+"""Rebuild MoonSkiff's six studies offline. No installs or GPU use."""
 
 import sys
 from pathlib import Path
@@ -13,4 +13,6 @@ if __name__ == "__main__":
         run([sys.executable, "-B", "-X", "utf8", check], cwd=ROOT, check=True)
     for flags in ([], ["--control"], ["--repeat"]):
         run([sys.executable, "-B", "-X", "utf8", "round5/analyze.py", *flags], cwd=ROOT, check=True)
-    print("All five studies verified.")
+    for check in ("round6/analyze.py", "round6/chain/stats.py"):
+        run([sys.executable, "-B", "-X", "utf8", check], cwd=ROOT, check=True)
+    print("All six studies verified.")
